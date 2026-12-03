@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-03",
+  "tema": "Tema técnico + creatividad (diciembre: el color): el color de la sombra y los complementarios — oscurecer sin negro, sombra con el complementario y contraste simultáneo (un mismo color cambia según su vecino)",
+  "frase": {
+    "texto": "La magia en su forma más antigua es conocida como el arte. El arte es la ciencia de manipular símbolos, palabras o imágenes para lograr cambios en la conciencia.",
+    "autor": "Alan Moore (Banco de Citas — Magical Operators, Citas 21-28 Moore + Reinach, cita 21)"
+  },
+  "mision": "Cambiar lo que se ve sin cambiar el color: oscurecer sin negro y dejar que el vecino transforme cada mancha.",
+  "paleta": [
+    {
+      "nombre": "Lima pálido",
+      "hex": "#E6F4BF"
+    },
+    {
+      "nombre": "Verde lima",
+      "hex": "#A8D932"
+    },
+    {
+      "nombre": "Verde oliva",
+      "hex": "#82A12A"
+    },
+    {
+      "nombre": "Lila",
+      "hex": "#C987C7"
+    },
+    {
+      "nombre": "Magenta",
+      "hex": "#B93AAD"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 113 del PDF (pág. 111 impresa, «Enérgicos»: filas Complementario, verde lima y magenta)",
+  "datos": [
+    {
+      "texto": "Mezclar los tres primarios da un oscuro pardusco: así se oscurece sin negro. Abajo, los complementarios juntos dan el máximo contraste.",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "35 del PDF (88 impresa, «La lección de van Gogh», figs. 271-274)",
+      "imagen": "parramon-pag35.webp"
+    },
+    {
+      "texto": "Contraste de color, de tono y simultáneo: el mismo naranja parece más claro sobre negro y más oscuro sobre blanco.",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "44 del PDF («Conozca el valor de los colores complementarios», figs. 83-86)",
+      "imagen": "lapices-pag44.webp"
+    },
+    {
+      "texto": "Sólidos de color: la sombra del cubo rojo, del cono amarillo y de la pirámide azul lleva color, y la esfera blanca recibe reflejos de sus vecinos.",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "72 del PDF (73 impresa, «Pintando una naturaleza muerta con todos los colores», estado 2)",
+      "imagen": "lapices-pag72.webp"
+    }
+  ],
+  "registro": "pictórico tipo v4",
+  "formato": "horizontal",
+  "moodboard": "moodboard.webp",
+  "generador": "Generador de imágenes de Grok Bot (no ChatGPT), con las 3 referencias adjuntas"
+}
