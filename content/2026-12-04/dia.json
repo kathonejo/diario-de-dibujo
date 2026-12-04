@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-04",
+  "tema": "Integración (viernes, diciembre: el color): el retrato a color con paleta limitada — elegir colores por zonas, la piel en 3 tonos (luz, medio, sombra), luz cálida y sombra fría, sin negro",
+  "frase": {
+    "texto": "Un artista o escritor es lo más cercano que vas a encontrar hoy a un Chamán.",
+    "autor": "Alan Moore (Banco de Citas — Magical Operators, Citas 21-28 Moore + Reinach, cita 23)"
+  },
+  "mision": "Ver el color que hay en la piel como un chamán ve lo invisible: la luz es cálida, la sombra es fría, y ninguna es negra.",
+  "paleta": [
+    {
+      "nombre": "Marfil cálido",
+      "hex": "#F0E3D3"
+    },
+    {
+      "nombre": "Rosa piel",
+      "hex": "#DFC3B8"
+    },
+    {
+      "nombre": "Malva frío",
+      "hex": "#B59B94"
+    },
+    {
+      "nombre": "Tierra cálida",
+      "hex": "#947156"
+    },
+    {
+      "nombre": "Azul noche pizarra",
+      "hex": "#3C425A"
+    }
+  ],
+  "paleta_fuente": "Colores Latinos: las mejores ilustraciones latinoamericanas 2016 (UdePalermo), pág. 28 del PDF (pág. 55 impresa), ilustración de la derecha «Conciencia» de Rosadina Güere y Dennis Guerrero; hex muestreados de la piel en luz, el cuello, la mejilla en sombra, la piedra y el pelo",
+  "datos": [
+    {
+      "texto": "Surtido de lápices separado por zonas: cara, ojos y manos; cabellos y blusa; blusa y sillón. Antes de pintar se elige la gama de cada zona.",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "111 del PDF («El dibujo artístico en la práctica: retrato con lápices de colores», figs. 580-581)",
+      "imagen": "parramon-pag111.webp"
+    },
+    {
+      "texto": "El retrato avanza: gama cálida en las partes en sombra (luz artificial) y gama fría en las partes iluminadas por luz de día; el cabello con ocre-siena en sombra y blanco del papel en la luz.",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "112 del PDF («retrato con lápices de colores», figs. 582-584)",
+      "imagen": "parramon-pag112.webp"
+    },
+    {
+      "texto": "Del calco al papel: un dibujo de línea muy suave, redibujado con siena claro, y la gama de color carne (sienas, púrpura, rojo, amarillo, verdes, azules) para el primer entonado.",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "101 del PDF («Pintando un retrato familiar: Del calco al papel»)",
+      "imagen": "lapices-pag101.webp"
+    }
+  ],
+  "registro": "pictórico tipo v4",
+  "formato": "vertical",
+  "moodboard": "moodboard.webp",
+  "generador": "Generador de imágenes de Grok Bot (no ChatGPT), con las 3 referencias adjuntas"
+}
