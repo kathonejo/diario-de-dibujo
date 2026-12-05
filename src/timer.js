@@ -33,7 +33,35 @@ export function clampPos(left, top, w, h, box) {
   };
 }
 
+let home = null;
+let applySavedPos = () => {};
+
+/** En el estudio móvil el reloj entra al flujo, entre el lienzo y las herramientas. */
+export function dockTimer(host) {
+  const el = document.getElementById('timer');
+  if (!el || !host) return;
+  if (!el.classList.contains('timer-dock')) home = { parent: el.parentNode, next: el.nextSibling };
+  el.classList.add('timer-dock');
+  el.classList.remove('movido', 'arrastrando');
+  el.style.left = '';
+  el.style.top = '';
+  const tools = host.querySelector('.es-tools');
+  host.insertBefore(el, tools || null);
+}
+
+export function undockTimer() {
+  const el = document.getElementById('timer');
+  if (!el) return;
+  el.classList.remove('timer-dock');
+  if (home?.parent) {
+    home.parent.insertBefore(el, home.next);
+    home = null;
+  }
+  applySavedPos();
+}
+
 export function initTimer(el) {
+
   let st = Object.assign({ total: 30*60e3, left: 30*60e3, end: 0, running: false, min: true }, JSON.parse(localStorage.getItem(KEY) || '{}'));
   const save = () => localStorage.setItem(KEY, JSON.stringify(st));
   el.innerHTML = `<div class="t-head">
@@ -105,6 +133,7 @@ export function initTimer(el) {
   let start = null, dragged = false;
   const canDragFrom = t => !t.closest('button, .t-pre, .t-ctl, .t-bar, input');
   function onDown(e) {
+    if (el.classList.contains('timer-dock')) return;
     if (e.button != null && e.button !== 0) return;
     if (!canDragFrom(e.target)) return;
     if (!st.min && !e.target.closest('.t-head')) return;
@@ -151,7 +180,8 @@ export function initTimer(el) {
     if (e.target.closest('button')) return;
     localStorage.removeItem(POS); el.classList.remove('movido'); el.style.left = el.style.top = '';
   });
-  addEventListener('resize', () => { const p = JSON.parse(localStorage.getItem(POS) || 'null'); if (p) place(p); else clamp(); });
+  applySavedPos = () => { if (el.classList.contains('timer-dock')) return; const p = JSON.parse(localStorage.getItem(POS) || 'null'); if (p) place(p); else clamp(); };
+  addEventListener('resize', applySavedPos);
   new MutationObserver(() => { if (el.classList.contains('movido')) clamp(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   document.addEventListener('langchange', () => {

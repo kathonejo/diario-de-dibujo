@@ -2,6 +2,7 @@
 import { t } from './i18n.js';
 import { MATERIALES, material, presion, pintar, repintar, pintarPapel, crearHistorial, formatoLienzo } from './pinceles.js';
 import { dialogoSubir } from './trabajos.js';
+import { dockTimer, undockTimer } from './timer.js';
 import { MAX_BYTES } from '../api/_trabajo.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -30,6 +31,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   </header>
   <div class="es-main">
     <aside class="es-ref" ${imgs.length ? '' : 'hidden'}>
+      <div class="es-ref-head" role="button" aria-label="${t('es.ref.mover')}" title="${t('es.ref.mover')}"><span class="es-ref-drag" aria-hidden="true">⠿</span><span>${t('es.ref')}</span></div>
       <div class="es-ref-img"><img alt=""></div>
       ${imgs.length > 1 ? `<div class="es-ref-chips">${imgs.map((m, k) => `<button type="button" data-k="${k}"><img src="${esc(m.src)}" alt="">${esc(m.label)}</button>`).join('')}</div>` : ''}
     </aside>
@@ -83,6 +85,68 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   };
   const mostrarRef = on => { st.verRef = on && imgs.length > 0; el.classList.toggle('con-ref', st.verRef); el.querySelector('[data-a=ref]').setAttribute('aria-pressed', st.verRef); };
   verRef(st.ref); mostrarRef(st.verRef);
+
+  // ── Reloj: en celular se ancla entre el lienzo y las herramientas
+  const mqDock = matchMedia('(max-width: 760px)');
+  const syncDock = () => { mqDock.matches ? dockTimer(el) : undockTimer(); };
+  syncDock();
+  if (mqDock.addEventListener) mqDock.addEventListener('change', syncDock);
+  else mqDock.addListener?.(syncDock);
+
+  // ── Arrastrar la referencia (en celular flota sobre el lienzo)
+  const refEl = el.querySelector('.es-ref');
+  const refHead = el.querySelector('.es-ref-head');
+  if (refEl && refHead) {
+    let start = null, dragged = false;
+    const box = () => el.querySelector('.es-main');
+    const clampRef = () => {
+      const main = box(); if (!main) return;
+      const br = main.getBoundingClientRect(), rr = refEl.getBoundingClientRect();
+      const x = Math.min(Math.max(0, rr.left - br.left), Math.max(0, br.width - rr.width));
+      const y = Math.min(Math.max(0, rr.top - br.top), Math.max(0, br.height - rr.height));
+      refEl.style.left = x + 'px'; refEl.style.top = y + 'px';
+      refEl.style.right = 'auto'; refEl.style.bottom = 'auto';
+    };
+    const onDown = e => {
+      if (!mqDock.matches) return;
+      if (e.button != null && e.button !== 0) return;
+      if (!e.target.closest('.es-ref-head')) return;
+      e.preventDefault(); e.stopPropagation();
+      const rr = refEl.getBoundingClientRect();
+      start = { dx: e.clientX - rr.left, dy: e.clientY - rr.top, id: e.pointerId, x: e.clientX, y: e.clientY };
+      dragged = false;
+      try { refHead.setPointerCapture(e.pointerId); } catch {}
+    };
+    const onMove = e => {
+      if (!start || e.pointerId !== start.id) return;
+      if (!dragged && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) {
+        dragged = true;
+        const main = box(), rr = refEl.getBoundingClientRect(), br = main.getBoundingClientRect();
+        refEl.style.left = (rr.left - br.left) + 'px';
+        refEl.style.top = (rr.top - br.top) + 'px';
+        refEl.classList.add('movida');
+      }
+      if (!dragged) return;
+      e.preventDefault();
+      const main = box(), br = main.getBoundingClientRect();
+      refEl.style.left = (e.clientX - br.left - start.dx) + 'px';
+      refEl.style.top = (e.clientY - br.top - start.dy) + 'px';
+      clampRef();
+    };
+    const onUp = e => {
+      if (!start || (e && e.pointerId !== start.id)) return;
+      start = null;
+      try { if (e) refHead.releasePointerCapture(e.pointerId); } catch {}
+      if (dragged) { clampRef(); setTimeout(() => { dragged = false; }, 0); }
+    };
+    refHead.addEventListener('pointerdown', onDown);
+    refHead.addEventListener('pointermove', onMove);
+    refHead.addEventListener('pointerup', onUp);
+    refHead.addEventListener('pointercancel', onUp);
+    addEventListener('pointermove', onMove, { passive: false });
+    addEventListener('pointerup', onUp);
+    addEventListener('pointercancel', onUp);
+  }
 
   // ── Material, color, tamaño
   const marcar = () => {
@@ -158,6 +222,9 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   };
   const cerrar = (forzar = false) => {
     if (!forzar && hist.trazos.length && sucio && !confirm(t('es.salir.confirm'))) return;
+    if (mqDock.removeEventListener) mqDock.removeEventListener('change', syncDock);
+    else mqDock.removeListener?.(syncDock);
+    undockTimer();
     document.removeEventListener('keydown', tecla); ro.disconnect(); el.remove(); document.body.classList.remove('en-estudio'); abierto = null;
   };
   const tecla = e => {
