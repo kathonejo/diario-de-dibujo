@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-12-05",
+  "tema": "Experimental (sábado, diciembre: el color): pintar con solo tres colores — mezclas por superposición (capas de lápiz), del amarillo al ocre y siena, degradado por presión y dirección del trazo, y el blanco del papel como luz",
+  "frase": {
+    "texto": "La creatividad es como la maleza: renace con muy poquitos cuidados.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 40)"
+  },
+  "mision": "Con muy poco, mucho: tres lápices y el papel blanco alcanzan para hacer crecer todos los colores, capa sobre capa.",
+  "paleta": [
+    {
+      "nombre": "Rojo primario",
+      "hex": "#DA2711"
+    },
+    {
+      "nombre": "Azul primario",
+      "hex": "#2B56A6"
+    },
+    {
+      "nombre": "Amarillo limón",
+      "hex": "#FDFD6D"
+    },
+    {
+      "nombre": "Rosa salmón",
+      "hex": "#F18678"
+    },
+    {
+      "nombre": "Lavanda azul",
+      "hex": "#788AD6"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 61 del PDF (pág. 59 impresa, «Movilizantes»: fila Primario); hex muestreados de las muestras rojo, azul, amarillo, rosa y lavanda",
+  "datos": [
+    {
+      "texto": "Trazos de lápices de colores: degradados que van de un color a otro y la dirección del trazo; cómo se funden dos colores rayando uno encima del otro.",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "38 del PDF («Materiales, utensilios y técnicas»: lápices de colores, degradados y trazo)",
+      "imagen": "parramon-pag38.webp"
+    },
+    {
+      "texto": "Cómo pintar con sólo tres colores y negro: una grilla de mezclas obtenidas superponiendo amarillo, rojo (púrpura) y azul, del tono más claro al más oscuro.",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "46 del PDF (47 impresa, «Cómo pintar con sólo tres colores y negro»)",
+      "imagen": "lapices-pag46.webp"
+    },
+    {
+      "texto": "Gama de ocres y sienas: superponiendo los tres primarios (amarillo, luego púrpura, luego azul suave) aparecen los colores tierra; las ilustraciones A y B muestran la superposición.",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "50 del PDF (51 impresa, «Gama de ocres y sienas»)",
+      "imagen": "lapices-pag50.webp"
+    }
+  ],
+  "registro": "pictórico tipo v4",
+  "formato": "horizontal",
+  "moodboard": "moodboard.webp",
+  "generador": "Generador de imágenes de Grok Bot (no ChatGPT), con las 3 referencias adjuntas"
+}
