@@ -213,19 +213,26 @@ body.inst-lienzo .site-foot{display:none}
 .timer button{flex:1;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:0;padding:.55rem .3rem;cursor:pointer}
 .timer button.sel{border-color:var(--ink);color:var(--ink)}
 .timer button.primary{background:transparent;color:var(--ink);border-color:var(--ink)}
-.t-min{position:absolute;top:8px;right:10px;flex:none!important;width:28px;height:28px;padding:0!important;border:0!important;background:none!important;font-size:1.1rem!important;color:var(--ink)!important}
-.t-drag{position:absolute;top:8px;left:10px;cursor:grab;color:var(--ink-mute);font-size:.9rem;user-select:none}
+.t-head{display:flex;align-items:center;gap:.35rem;min-height:44px;margin:-.35rem -0.2rem .1rem;padding:.35rem .2rem;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.t-min{position:static;margin-left:auto;flex:none!important;width:44px;height:44px;padding:0!important;border:0!important;background:none!important;font-size:1.1rem!important;color:var(--ink)!important;touch-action:auto;cursor:pointer}
+.t-drag{flex:none;display:grid;place-items:center;width:44px;height:44px;cursor:grab;color:var(--ink-mute);font-size:1.1rem;user-select:none;touch-action:none}
 .timer.movido{right:auto;bottom:auto}
-.timer.arrastrando{opacity:.92}
-.timer.min{width:auto;padding:.5rem 1rem;cursor:pointer}
+.timer.arrastrando{opacity:.92;cursor:grabbing}.timer.arrastrando,.timer.arrastrando *{touch-action:none}
+.timer.min{width:auto;padding:.5rem 1rem;cursor:pointer;touch-action:none}
+.timer.min .t-head{min-height:0;margin:0;padding:0;position:absolute;top:0;right:0;left:auto}
 .timer.min .t-lbl,.timer.min .t-bar,.timer.min .t-pre,.timer.min .t-ctl,.timer.min .t-drag{display:none}
-.timer.min .t-time{font-size:1.15rem;margin:0 1.4rem 0 0}
+.timer.min .t-min{width:32px;height:32px}
+.timer.min .t-time{font-size:1.15rem;margin:0 1.6rem 0 0}
 .timer.fin{animation:pulse 1s 4}
 @keyframes pulse{50%{border-color:rgba(255,255,255,.95);background:#3a7aef}}
 @media(max-width:640px){
   body{font-size:15px;padding-bottom:4.5rem}
   .timer{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:.85rem 1rem calc(.85rem + env(safe-area-inset-bottom));border-left:0;border-right:0;border-bottom:0}
   .t-time{font-size:2.2rem}.timer.min{left:auto;right:12px;bottom:12px;width:auto;border:1px solid var(--ink)}
+  .timer button{min-height:44px}
+  /* En el estudio el reloj no puede tapar las herramientas de abajo. */
+  body.en-estudio #timer{left:12px;right:12px;bottom:auto;top:calc(env(safe-area-inset-top, 0px) + 3.6rem);width:auto;max-height:calc(100dvh - 3.6rem - 11rem);overflow:auto;border:1px solid var(--ink);padding:1rem 1.1rem}
+  body.en-estudio #timer.min{left:auto;right:12px;width:auto;top:calc(env(safe-area-inset-top, 0px) + 3.6rem);bottom:auto;overflow:visible;padding:.5rem 1rem;max-height:none}
   .top nav a{margin-left:.65rem;font-size:.68rem}
   .mosaico{grid-template-columns:repeat(2,1fr);gap:6px}
   .bg-letters{font-size:48vw;bottom:-8vw}
