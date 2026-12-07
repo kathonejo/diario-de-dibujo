@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-12-07",
+  "tema": "Anatomía humana (lunes): la espalda — columna, omóplatos (escápulas), trapecio, dorsal ancho y erectores de la columna, y cómo se mueve el omóplato al levantar el brazo",
+  "frase": {
+    "texto": "Hay una fuerza creativa que subyace a todo cuanto vive, incluidos nosotros mismos.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 32)"
+  },
+  "mision": "Dibujar lo que está debajo: encontrar la estructura de la espalda (omóplatos, trapecio, dorsal ancho y columna) antes de dibujar la piel.",
+  "paleta": [
+    {
+      "nombre": "Durazno claro",
+      "hex": "#FCD5AB"
+    },
+    {
+      "nombre": "Naranja melón",
+      "hex": "#F39D52"
+    },
+    {
+      "nombre": "Ocre tostado",
+      "hex": "#CD811F"
+    },
+    {
+      "nombre": "Azul pervinca",
+      "hex": "#8991E0"
+    },
+    {
+      "nombre": "Azul aciano",
+      "hex": "#6481DB"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 97 del PDF, filas «Complementario» (naranjas y durazno frente a azules); hex muestreados de las muestras",
+  "datos": [
+    {
+      "texto": "Cara posterior del tronco: las capas de músculos de la espalda (de la profunda a la superficial) y la forma del trapecio, una lámina en rombo desde la nuca hasta la mitad de la espalda y los hombros (fig. 243).",
+      "libro": "Anatomía artística del hombre — Arnould Moreaux",
+      "pagina": "173 del PDF (177 impresa, «Cara posterior del tronco» y «El trapecio»)",
+      "imagen": "moreaux-pag173.webp"
+    },
+    {
+      "texto": "El trapecio en acción: espalda con los brazos en distintas posiciones; el omóplato gira y se desplaza cuando el brazo sube o va hacia atrás (figs. 247-248).",
+      "libro": "Anatomía artística del hombre — Arnould Moreaux",
+      "pagina": "177 del PDF (181 impresa, figs. 247-248)",
+      "imagen": "moreaux-pag177.webp"
+    },
+    {
+      "texto": "El dorsal ancho: el gran abanico que sube de la parte baja de la espalda y la cadera hasta la axila (fig. 250), y abajo, el omóplato y el hombro en tres posiciones (fig. 251).",
+      "libro": "Anatomía artística del hombre — Arnould Moreaux",
+      "pagina": "180 del PDF (184 impresa, «Dorsal ancho», figs. 250-251)",
+      "imagen": "moreaux-pag180.webp"
+    }
+  ],
+  "registro": "limpio tipo v3 (vertical)",
+  "moodboard": "moodboard.webp",
+  "moodboard_generador": "Generador de imágenes de Grok Bot (con las 3 referencias adjuntas)"
+}
