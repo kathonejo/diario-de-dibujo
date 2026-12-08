@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-08",
+  "tema": "Anatomía animal (martes): el tronco del caballo y del perro — la caja torácica como un barril, el serrato ventral (la «hamaca» que cuelga el pecho entre los omóplatos), el trapecio y el dorsal ancho",
+  "frase": {
+    "texto": "La creatividad es nuestra verdadera naturaleza y los bloqueos que experimentamos son antinaturales.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 31)"
+  },
+  "mision": "Encontrar el barril bajo el pelo: la caja torácica colgada entre los dos omóplatos, y encima los tres músculos que la sostienen y la mueven.",
+  "paleta": [
+    {
+      "nombre": "Durazno pálido",
+      "hex": "#FBB99D"
+    },
+    {
+      "nombre": "Coral",
+      "hex": "#F58359"
+    },
+    {
+      "nombre": "Terracota",
+      "hex": "#C23B1E"
+    },
+    {
+      "nombre": "Rojo óxido",
+      "hex": "#A42A14"
+    },
+    {
+      "nombre": "Verde azulado profundo",
+      "hex": "#2E837C"
+    }
+  ],
+  "datos": [
+    {
+      "texto": "Serrato ventral: el abanico que cuelga el pecho entre los omóplatos (caballo y perro)",
+      "libro": "Animal Anatomy for Artists: The Elements of Form — Eliot Goldfinger",
+      "pagina": "72 del PDF (57 impresa)",
+      "imagen": "goldfinger-pag72.webp"
+    },
+    {
+      "texto": "Trapecio: dos triángulos planos de la línea del cuello y la cruz a la espina del omóplato",
+      "libro": "Animal Anatomy for Artists: The Elements of Form — Eliot Goldfinger",
+      "pagina": "73 del PDF (58 impresa)",
+      "imagen": "goldfinger-pag73.webp"
+    },
+    {
+      "texto": "Dorsal ancho: triángulo grande sobre las costillas con borde inferior en diagonal",
+      "libro": "Animal Anatomy for Artists: The Elements of Form — Eliot Goldfinger",
+      "pagina": "74 del PDF (59 impresa)",
+      "imagen": "goldfinger-pag74.webp"
+    }
+  ],
+  "registro": "limpio (tipo v3), horizontal",
+  "moodboard": null
+}
