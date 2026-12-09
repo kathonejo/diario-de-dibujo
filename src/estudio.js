@@ -75,6 +75,10 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   const wrap = el.querySelector('.es-lienzo');
   const ajustar = () => { const r = wrap.getBoundingClientRect(), k = Math.min((r.width - 2) / w, (r.height - 2) / h); if (k > 0) { cv.style.width = Math.floor(w * k) + 'px'; cv.style.height = Math.floor(h * k) + 'px'; } };
   const ro = new ResizeObserver(ajustar); ro.observe(wrap); ajustar();
+  // El reloj flotante (escritorio) se apoya justo encima de las herramientas.
+  const toolsEl = el.querySelector('.es-tools');
+  const medirTools = () => document.body.style.setProperty('--es-tools', (toolsEl?.offsetHeight || 0) + 'px');
+  const roTools = new ResizeObserver(medirTools); if (toolsEl) roTools.observe(toolsEl); medirTools();
 
   // ── Referencia
   const refImg = el.querySelector('.es-ref-img img');
@@ -225,7 +229,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
     if (mqDock.removeEventListener) mqDock.removeEventListener('change', syncDock);
     else mqDock.removeListener?.(syncDock);
     undockTimer();
-    document.removeEventListener('keydown', tecla); ro.disconnect(); el.remove(); document.body.classList.remove('en-estudio'); abierto = null;
+    document.removeEventListener('keydown', tecla); ro.disconnect(); roTools.disconnect(); document.body.style.removeProperty('--es-tools'); el.remove(); document.body.classList.remove('en-estudio'); abierto = null;
   };
   const tecla = e => {
     if (e.target.closest?.('dialog')) return;

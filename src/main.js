@@ -1,6 +1,6 @@
 import './style.css';
 import { initTimer } from './timer.js';
-import { openFocus } from './focus.js';
+import { openFocus, focusAbierto } from './focus.js';
 import { abrirEstudio } from './estudio.js';
 import { getTrabajos, dialogoSubir, borrar, puedeModerar } from './trabajos.js';
 import { principal } from '../api/_trabajo.js';
@@ -132,7 +132,8 @@ async function diario() {
   </section>
   ${pie()}`;
 }
-const figTrabajo = (tr, alt, mod) => `<figure class="card trabajo"><img loading="lazy" src="${esc(tr.url)}" alt="${alt}" data-zoom>${tr.nota ? `<figcaption>${esc(tr.nota)}</figcaption>` : ''}${autoriaHTML(tr, t('por'))}${mod ? `<button class="borrar" data-borrar="${esc(tr.id)}" title="${t('borrar')}">✕</button>` : ''}</figure>`;
+const figTrabajo = (tr, alt, mod, i = 0) => `<figure class="card trabajo"><img loading="lazy" src="${esc(tr.url)}" alt="${alt}" data-zoom="album" data-i="${i}">${tr.nota ? `<figcaption>${esc(tr.nota)}</figcaption>` : ''}${autoriaHTML(tr, t('por'))}${mod ? `<button class="borrar" data-borrar="${esc(tr.id)}" title="${t('borrar')}">✕</button>` : ''}</figure>`;
+const GRUPOS = {};
 async function dia(f) {
   const [d, dias, tr] = await Promise.all([getDia(f), getIndex(), getTrabajos()]); TR = tr;
   if (!d) { app.innerHTML = `<section class="vacio"><h1>${t('dia.no.h')}</h1><p>${t('dia.no.p', { f: esc(f) })}</p><a class="btn" href="/">${t('volver.inicio')}</a></section>`; return; }
@@ -140,6 +141,8 @@ async function dia(f) {
   const imgs = [{ src: img(f, d.moodboard), label: t('moodboard') }, ...(d.datos || []).filter(x => x.imagen).map(x => ({ src: img(f, x.imagen), label: t('pag', { p: x.pagina ?? '' }) }))];
   queueMicrotask(() => {
     const estudio = (k = 0) => abrirEstudio({ fecha: f, tema: d.tema, formato: d._es?.formato || d.formato, imgs, paleta: normPaleta(d.paleta), refInicial: k, onSubido: async () => { await dia(f); document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' }); } });
+    GRUPOS.dia = { imgs, estudio };
+    GRUPOS.album = { imgs: (TR[f] || []).map(tr => ({ src: tr.url, label: tr.autor || (tr.publica ? '' : 'Kathonejo') })) };
     document.getElementById('focus-btn').onclick = () => openFocus(imgs, 0, paletaHTML(d.paleta, 'mini'), estudio);
     document.getElementById('dibujar-btn').onclick = () => estudio(0);
     const sub = () => dialogoSubir(f, () => dia(f), { album: true });
@@ -152,13 +155,13 @@ async function dia(f) {
   app.innerHTML = `<article class="dia">
     <p class="eyebrow">${largo(f)}</p><h1>${esc(d.tema)}</h1>${genBadge(d)}
     <div class="acciones"><button class="btn" id="focus-btn">${t('focus')}</button><button class="btn sec" id="dibujar-btn">${t('es.abrir')}</button><button class="btn sec" id="subir-btn">${t('subir')}</button></div>
-    <figure class="mood grande"><img src="${img(f, d.moodboard)}" alt="${t('moodboard.alt', { tema: esc(d.tema) })}" data-zoom><figcaption>${t('foto1')}</figcaption></figure>
+    <figure class="mood grande"><img src="${img(f, d.moodboard)}" alt="${t('moodboard.alt', { tema: esc(d.tema) })}" data-zoom="dia" data-i="0"><figcaption>${t('foto1')}</figcaption></figure>
     ${normPaleta(d.paleta).length ? `<section class="paleta-sec"><h3>${t('paleta')}</h3>${paletaHTML(d.paleta)}<p class="hint">${t('paleta.hint')}</p></section>` : ''}
     <div class="dos">${frase(d)}<div class="mision card"><h3>${t('mision')}</h3><p>${esc(d.mision)}</p></div></div>
-    ${d.datos?.length ? `<h2>${t('datos')}</h2><div class="datos">${d.datos.map(x => `<div class="dato card">
-      ${x.imagen ? `<img loading="lazy" src="${img(f, x.imagen)}" alt="${t('ref.alt', { libro: esc(x.libro), p: esc(x.pagina) })}" data-zoom>` : ''}
-      <div><p>${esc(x.texto)}</p><p class="credito">${esc(x.libro)}${x.pagina ? t('credito.pag', { p: esc(x.pagina) }) : ''}</p></div></div>`).join('')}</div>` : ''}
-    <section class="mi-trabajo album" id="album"><h2>${t('album')}</h2>${album.length ? `<div class="trabajos">${album.map(tr => figTrabajo(tr, t('album.alt', { a: esc(tr.autor || (tr.publica ? '' : 'Kathonejo')), f }), mod)).join('')}</div>` : `<p class="vacio-t">${t('album.vacio')}</p>`}
+    ${d.datos?.length ? `<h2>${t('datos')}</h2><div class="datos">${(k => d.datos.map(x => `<div class="dato card">
+      ${x.imagen ? `<button type="button" class="thumb" data-zoom="dia" data-i="${++k.n}" aria-label="${t('ampliar')}" title="${t('ampliar')}"><img loading="lazy" src="${img(f, x.imagen)}" alt="${t('ref.alt', { libro: esc(x.libro), p: esc(x.pagina) })}"><span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>` : ''}
+      <div><p>${esc(x.texto)}</p><p class="credito">${esc(x.libro)}${x.pagina ? t('credito.pag', { p: esc(x.pagina) }) : ''}</p></div></div>`).join(''))({ n: 0 })}</div>` : ''}
+    <section class="mi-trabajo album" id="album"><h2>${t('album')}</h2>${album.length ? `<div class="trabajos">${album.map((tr, i) => figTrabajo(tr, t('album.alt', { a: esc(tr.autor || (tr.publica ? '' : 'Kathonejo')), f }), mod, i)).join('')}</div>` : `<p class="vacio-t">${t('album.vacio')}</p>`}
       <button class="btn sec" id="album-btn">${t('album.subir')}</button></section>
     <nav class="pn">${prev ? `<a href="/dia/${prev.fecha}">← ${esc(temaIndice(prev))}</a>` : '<span></span>'}${next ? `<a href="/dia/${next.fecha}">${esc(temaIndice(next))} →</a>` : '<span></span>'}</nav>
   </article>
@@ -180,14 +183,17 @@ async function route({ scroll = true } = {}) {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-mes]');
   if (b) { calMes = new Date(calMes.getFullYear(), calMes.getMonth() + +b.dataset.mes, 1); getIndex().then(d => document.getElementById('cal').innerHTML = calendario(d)); return; }
-  const z = e.target.closest('[data-zoom]'), lb = document.getElementById('lightbox');
-  if (z) { lb.querySelector('img').src = z.src; lb.hidden = false; return; }
-  if (e.target.closest('#lightbox')) { lb.hidden = true; return; }
+  const z = e.target.closest('[data-zoom]');
+  if (z) {
+    const g = GRUPOS[z.dataset.zoom], k = +z.dataset.i || 0;
+    if (g?.imgs?.length) openFocus(g.imgs, k, '', g.estudio || null);
+    else { const im = z.matches('img') ? z : z.querySelector('img'); if (im) openFocus([{ src: im.currentSrc || im.src, label: '' }], 0); }
+    return;
+  }
   const a = e.target.closest('a[href^="/"]');
   if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); route(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').hidden = true; });
-addEventListener('popstate', () => route());
+addEventListener('popstate', () => { if (focusAbierto()) return; route(); });
 // Al cambiar de idioma se vuelve a dibujar la página actual sin saltar arriba.
 document.addEventListener('langchange', () => route({ scroll: false }));
 initTimer(document.getElementById('timer'));

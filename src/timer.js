@@ -1,6 +1,17 @@
 import { t } from './i18n.js';
 const KEY = 'timer';
 export const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${String(Math.floor(s/60)).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`; };
+/** Dígitos en la serif del logotipo; «m» y «s» con la cursiva del swash de la «i». */
+export const fmtHTML = ms => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const n = v => String(v).padStart(2, '0');
+  return `<span class="n">${n(Math.floor(s / 60))}</span><span class="u">m</span> <span class="n">${n(s % 60)}</span><span class="u">s</span>`;
+};
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.6" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.6" fill="currentColor"/></svg>',
+  reset: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></svg>',
+};
 function chime() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -52,7 +63,8 @@ export function dockTimer(host) {
 export function undockTimer() {
   const el = document.getElementById('timer');
   if (!el) return;
-  el.classList.remove('timer-dock');
+  el.classList.remove('timer-dock', 'movido', 'arrastrando', 'abierto');
+  el.style.left = el.style.top = '';
   if (home?.parent) {
     home.parent.insertBefore(el, home.next);
     home = null;
@@ -64,22 +76,27 @@ export function initTimer(el) {
 
   let st = Object.assign({ total: 30*60e3, left: 30*60e3, end: 0, running: false, min: true }, JSON.parse(localStorage.getItem(KEY) || '{}'));
   const save = () => localStorage.setItem(KEY, JSON.stringify(st));
-  el.innerHTML = `<div class="t-head">
-      <div class="t-drag" title="${t('t.drag')}" aria-label="${t('t.drag.aria')}" role="button">⠿</div>
-      <div class="t-lbl">${t('t.lbl')}</div>
-      <button type="button" class="t-min" aria-label="${t('t.min')}">–</button>
+  el.innerHTML = `<div class="t-time" role="timer" aria-live="off"></div>
+    <div class="t-ctl">
+      <button type="button" class="t-go"></button>
+      <button type="button" class="t-rs" aria-label="${t('t.reiniciar')}" title="${t('t.reiniciar')}">${ICON.reset}</button>
+      <button type="button" class="t-dur" aria-haspopup="true" aria-expanded="false"></button>
     </div>
-    <div class="t-time" aria-live="polite">30:00</div>
-    <div class="t-bar"><i></i></div>
-    <div class="t-pre">${[15,30,60].map(m=>`<button type="button" data-min="${m}">${m} min</button>`).join('')}</div>
-    <div class="t-ctl"><button type="button" class="t-go primary">${t('t.iniciar')}</button><button type="button" class="t-rs">${t('t.reiniciar')}</button></div>`;
+    <div class="t-pre" role="group" aria-label="${t('t.dur')}">${[15,30,60].map(m=>`<button type="button" data-min="${m}" aria-label="${t('t.dur.min', { m })}">${m}<small>min</small></button>`).join('')}</div>
+    <div class="t-bar"><i></i></div>`;
   const $ = s => el.querySelector(s);
   const left = () => st.running ? st.end - Date.now() : st.left;
   function draw() {
-    const l = left(); $('.t-time').textContent = fmt(l);
+    const l = left(); $('.t-time').innerHTML = fmtHTML(l); $('.t-time').setAttribute('aria-label', fmt(l));
     $('.t-bar i').style.width = `${100 - Math.max(0, l) / st.total * 100}%`;
-    $('.t-go').textContent = st.running ? t('t.pausar') : (st.left < st.total && st.left > 0 ? t('t.seguir') : t('t.iniciar'));
-    el.classList.toggle('min', st.min); el.classList.toggle('on', st.running);
+    const go = $('.t-go'), lbl = st.running ? t('t.pausar') : (st.left < st.total && st.left > 0 ? t('t.seguir') : t('t.iniciar'));
+    const ic = st.running ? 'pause' : 'play';
+    if (go.dataset.ic !== ic) { go.innerHTML = ICON[ic]; go.dataset.ic = ic; }
+    go.setAttribute('aria-label', lbl); go.title = lbl;
+    const dur = $('.t-dur'), mins = Math.round(st.total / 60e3);
+    dur.innerHTML = `${mins}<small>min</small>`; dur.setAttribute('aria-label', t('t.dur.aria', { m: mins })); dur.title = t('t.dur.aria', { m: mins });
+    dur.setAttribute('aria-expanded', el.classList.contains('abierto'));
+    el.classList.toggle('on', st.running);
     el.querySelectorAll('[data-min]').forEach(b => b.classList.toggle('sel', +b.dataset.min * 60e3 === st.total));
     if (st.running) document.title = `${fmt(l)} · ${t('site')}`;
   }
@@ -101,26 +118,30 @@ export function initTimer(el) {
   setInterval(tick, 250);
   document.addEventListener('visibilitychange', tick);
 
+  const cerrarMenu = () => { el.classList.remove('abierto'); };
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !el.contains(b)) return;
-    if (b.dataset.min) { st = { ...st, total: b.dataset.min*60e3, left: b.dataset.min*60e3, running: false }; document.title = t('site'); stopRaf(); }
+    if (dragged) { dragged = false; return; }
+    if (b.dataset.min) { st = { ...st, total: b.dataset.min*60e3, left: b.dataset.min*60e3, running: false }; document.title = t('site'); stopRaf(); cerrarMenu(); }
     else if (b.classList.contains('t-go')) {
+      cerrarMenu();
       if (st.running) { st.left = left(); st.running = false; stopRaf(); }
       else { if (st.left <= 0) st.left = st.total; st.end = Date.now() + st.left; st.running = true;
         if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
         startRaf(); }
-    } else if (b.classList.contains('t-rs')) { st.running = false; st.left = st.total; document.title = t('site'); stopRaf(); }
-    else if (b.classList.contains('t-min')) st.min = !st.min;
+    } else if (b.classList.contains('t-rs')) { cerrarMenu(); st.running = false; st.left = st.total; document.title = t('site'); stopRaf(); }
+    else if (b.classList.contains('t-dur')) {
+      const abrir = !el.classList.contains('abierto');
+      el.classList.toggle('abierto', abrir);
+      if (abrir) el.classList.toggle('abajo', el.getBoundingClientRect().top < 110);
+    }
     save(); draw();
     if (el.classList.contains('movido')) clamp();
   });
-  el.addEventListener('click', e => {
-    if (dragged) { dragged = false; return; }
-    if (st.min && !e.target.closest('button')) { st.min = false; save(); draw(); if (el.classList.contains('movido')) clamp(); }
-  });
+  document.addEventListener('pointerdown', e => { if (el.classList.contains('abierto') && !el.contains(e.target)) { cerrarMenu(); draw(); } });
 
   // --- arrastrar con mouse o dedo (el asa, el encabezado, o todo el reloj minimizado) ---
-  const POS = 'timer-pos', head = el.querySelector('.t-head');
+  const POS = 'timer-pos';
   const clamp = () => {
     if (!el.classList.contains('movido')) return;
     const r = el.getBoundingClientRect();
@@ -131,15 +152,11 @@ export function initTimer(el) {
   const place = p => { el.classList.add('movido'); el.style.left = p.x * innerWidth + 'px'; el.style.top = p.y * innerHeight + 'px'; clamp(); };
   const saved = JSON.parse(localStorage.getItem(POS) || 'null'); if (saved) place(saved);
   let start = null, dragged = false;
-  const canDragFrom = t => !t.closest('button, .t-pre, .t-ctl, .t-bar, input');
+  const canDragFrom = t => !t.closest('button, .t-pre, input');
   function onDown(e) {
-    if (el.classList.contains('timer-dock')) return;
     if (e.button != null && e.button !== 0) return;
     if (!canDragFrom(e.target)) return;
-    if (!st.min && !e.target.closest('.t-head')) return;
     e.stopPropagation();
-    // En el reloj chico no prevenimos el default hasta que hay arrastre: si no, no llega el click para agrandar.
-    if (!st.min) e.preventDefault();
     const r = el.getBoundingClientRect();
     start = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top };
     dragged = false;
@@ -165,7 +182,7 @@ export function initTimer(el) {
     el.classList.remove('arrastrando');
     try { if (e) el.releasePointerCapture(e.pointerId); } catch {}
     const pos = clamp();
-    if (pos) localStorage.setItem(POS, JSON.stringify(pos));
+    if (pos && !el.classList.contains('timer-dock')) localStorage.setItem(POS, JSON.stringify(pos));
     if (dragged) setTimeout(() => { dragged = false; }, 0);
   }
   el.addEventListener('pointerdown', onDown);
@@ -176,18 +193,19 @@ export function initTimer(el) {
   addEventListener('pointermove', onMove, { passive: false });
   addEventListener('pointerup', onUp);
   addEventListener('pointercancel', onUp);
-  head.addEventListener('dblclick', e => {
+  el.addEventListener('dblclick', e => {
     if (e.target.closest('button')) return;
-    localStorage.removeItem(POS); el.classList.remove('movido'); el.style.left = el.style.top = '';
+    if (!el.classList.contains('timer-dock')) localStorage.removeItem(POS);
+    el.classList.remove('movido'); el.style.left = el.style.top = '';
   });
   applySavedPos = () => { if (el.classList.contains('timer-dock')) return; const p = JSON.parse(localStorage.getItem(POS) || 'null'); if (p) place(p); else clamp(); };
   addEventListener('resize', applySavedPos);
   new MutationObserver(() => { if (el.classList.contains('movido')) clamp(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   document.addEventListener('langchange', () => {
-    const h = el.querySelector('.t-drag');
-    h.title = t('t.drag'); h.setAttribute('aria-label', t('t.drag.aria'));
-    $('.t-min').setAttribute('aria-label', t('t.min')); $('.t-lbl').textContent = t('t.lbl'); $('.t-rs').textContent = t('t.reiniciar');
+    const rs = $('.t-rs'); rs.setAttribute('aria-label', t('t.reiniciar')); rs.title = t('t.reiniciar');
+    el.querySelector('.t-pre').setAttribute('aria-label', t('t.dur'));
+    el.querySelectorAll('[data-min]').forEach(b => b.setAttribute('aria-label', t('t.dur.min', { m: b.dataset.min })));
     draw();
   });
   draw();

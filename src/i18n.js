@@ -62,9 +62,10 @@ const S = {
     // temporizador
     't.drag': 'Arrastrar (doble clic: volver a su lugar)', 't.drag.aria': 'Arrastrar temporizador', 't.min': 'Minimizar temporizador',
     't.lbl': 'Sesión de dibujo', 't.iniciar': 'Iniciar', 't.pausar': 'Pausar', 't.seguir': 'Seguir', 't.reiniciar': 'Reiniciar',
+    't.dur': "Duración", 't.dur.aria': "Duración de la sesión: {m} min", 't.dur.min': "{m} minutos", 'f.volver': "Volver", 'f.zin': "Acercar", 'f.zout': "Alejar", 'f.zres': "Tamaño original", 'f.cnt': "Imagen {i} de {n}",
     't.fin': 'Sesión terminada', 't.fin.notif': '¡Sesión terminada!', 't.fin.body': 'Buen trabajo. Soltá el lápiz y mirá tu dibujo de lejos.',
     // focus
-    'f.salir': 'Salir (Esc)', 'f.fs': '⛶ Pantalla completa', 'f.fs.salir': '⛶ Salir de pantalla completa', 'f.prev': 'Anterior', 'f.next': 'Siguiente',
+    'f.salir': 'Salir (Esc)', 'ampliar': "Ampliar imagen", 'f.fs': '⛶ Pantalla completa', 'f.fs.salir': '⛶ Salir de pantalla completa', 'f.prev': 'Anterior', 'f.next': 'Siguiente',
     // subir trabajo
     'up.codigo': 'Código para subir trabajos:', 'up.incorrecto': 'Código incorrecto.',
     'up.foto': 'Elegí una foto (jpg, png o webp)', 'up.nota': 'Nota (opcional)', 'up.placeholder': '¿Qué aprendiste hoy?',
@@ -179,8 +180,9 @@ const S = {
     'sin.trabajo': 'You haven’t uploaded your drawing for this day yet.',
     't.drag': 'Drag (double-click: put it back)', 't.drag.aria': 'Drag timer', 't.min': 'Minimize timer',
     't.lbl': 'Drawing session', 't.iniciar': 'Start', 't.pausar': 'Pause', 't.seguir': 'Resume', 't.reiniciar': 'Reset',
+    't.dur': "Duration", 't.dur.aria': "Session length: {m} min", 't.dur.min': "{m} minutes", 'f.volver': "Back", 'f.zin': "Zoom in", 'f.zout': "Zoom out", 'f.zres': "Reset zoom", 'f.cnt': "Image {i} of {n}",
     't.fin': 'Session over', 't.fin.notif': 'Session over!', 't.fin.body': 'Good work. Put the pencil down and look at your drawing from a distance.',
-    'f.salir': 'Exit (Esc)', 'f.fs': '⛶ Full screen', 'f.fs.salir': '⛶ Exit full screen', 'f.prev': 'Previous', 'f.next': 'Next',
+    'f.salir': 'Exit (Esc)', 'ampliar': "Enlarge image", 'f.fs': '⛶ Full screen', 'f.fs.salir': '⛶ Exit full screen', 'f.prev': 'Previous', 'f.next': 'Next',
     'up.codigo': 'Code to upload work:', 'up.incorrecto': 'Wrong code.',
     'up.foto': 'Choose a photo (jpg, png or webp)', 'up.nota': 'Note (optional)', 'up.placeholder': 'What did you learn today?',
     'up.autor': 'Author', 'up.autor.ph': 'Your name', 'up.red': 'Social link (optional)', 'up.red.ph': '@username or https://…', 'por': 'by',
@@ -292,8 +294,9 @@ const S = {
     'sin.trabajo': 'Você ainda não enviou seu desenho deste dia.',
     't.drag': 'Arrastar (clique duplo: voltar ao lugar)', 't.drag.aria': 'Arrastar temporizador', 't.min': 'Minimizar temporizador',
     't.lbl': 'Sessão de desenho', 't.iniciar': 'Iniciar', 't.pausar': 'Pausar', 't.seguir': 'Continuar', 't.reiniciar': 'Reiniciar',
+    't.dur': "Duração", 't.dur.aria': "Duração da sessão: {m} min", 't.dur.min': "{m} minutos", 'f.volver': "Voltar", 'f.zin': "Aproximar", 'f.zout': "Afastar", 'f.zres': "Tamanho original", 'f.cnt': "Imagem {i} de {n}",
     't.fin': 'Sessão encerrada', 't.fin.notif': 'Sessão encerrada!', 't.fin.body': 'Bom trabalho. Solte o lápis e olhe seu desenho de longe.',
-    'f.salir': 'Sair (Esc)', 'f.fs': '⛶ Tela cheia', 'f.fs.salir': '⛶ Sair da tela cheia', 'f.prev': 'Anterior', 'f.next': 'Próximo',
+    'f.salir': 'Sair (Esc)', 'ampliar': "Ampliar imagem", 'f.fs': '⛶ Tela cheia', 'f.fs.salir': '⛶ Sair da tela cheia', 'f.prev': 'Anterior', 'f.next': 'Próximo',
     'up.codigo': 'Código para enviar trabalhos:', 'up.incorrecto': 'Código incorreto.',
     'up.foto': 'Escolha uma foto (jpg, png ou webp)', 'up.nota': 'Nota (opcional)', 'up.placeholder': 'O que você aprendeu hoje?',
     'up.autor': 'Autor/a', 'up.autor.ph': 'Seu nome', 'up.red': 'Rede (opcional)', 'up.red.ph': '@usuário ou https://…', 'por': 'por',
