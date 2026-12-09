@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-12-09",
+  "tema": "Tema técnico (miércoles, diciembre: el color): color y distancia — perspectiva del color (cerca cálido, saturado y contrastado; lejos frío, claro y desaturado), valor dentro de un solo color y paisaje en tres planos",
+  "frase": {
+    "texto": "Los artistas son visionarios. Nuestra práctica habitual se basa en la fe: vemos con claridad un objetivo creativo que resplandece en la distancia y nos movemos hacia él.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 30)"
+  },
+  "mision": "Pintar la distancia: que lo lejano resplandezca suave y frío, y que lo cercano se acerque cálido y con contraste.",
+  "paleta": [
+    {
+      "nombre": "Turquesa pálido",
+      "hex": "#D2EFEE"
+    },
+    {
+      "nombre": "Aguamarina suave",
+      "hex": "#9BD9D4"
+    },
+    {
+      "nombre": "Verde azulado",
+      "hex": "#3AA7A4"
+    },
+    {
+      "nombre": "Coral rojizo",
+      "hex": "#D2545E"
+    },
+    {
+      "nombre": "Arena pálida",
+      "hex": "#E9E7D6"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 85 del PDF (pág. 83 impresa, «Tropicales»); hex muestreados de las muestras",
+  "datos": [
+    {
+      "texto": "Efectos de la perspectiva: los colores fríos y suaves alejan, los cálidos y contrastados acercan; el fondo se aclara y pierde detalle.",
+      "libro": "Esbozar y dibujar",
+      "pagina": "67 del PDF (130-131 impresas, «Paisajes: Espacio y distancia»)",
+      "imagen": "esbozar-pag67.webp"
+    },
+    {
+      "texto": "Demostración paso a paso con lápices de colores: fondo claro y fresco primero, capas más intensas adelante para crear profundidad.",
+      "libro": "Esbozar y dibujar",
+      "pagina": "71 del PDF (138-139 impresas, «Demostración práctica: Espacio y luz»)",
+      "imagen": "esbozar-pag71.webp"
+    },
+    {
+      "texto": "Diez degradados de un solo lápiz por presión: el valor dentro de un mismo color (fig. 126).",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "86 del PDF (87 impresa)",
+      "imagen": "lapices-pag86.webp"
+    }
+  ],
+  "registro": "pictórico tipo v4",
+  "moodboard": "moodboard.webp",
+  "generador": "Generador de imágenes de Grok Bot (no ChatGPT)"
+}
