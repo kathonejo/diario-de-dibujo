@@ -1,8 +1,9 @@
 /** Estudio del día: dibujar en pantalla al lado de la referencia, y subir el dibujo al Álbum del día. */
 import { t } from './i18n.js';
-import { MATERIALES, material, presion, pintar, repintar, pintarPapel, crearHistorial, formatoLienzo, RISO_TINTAS } from './pinceles.js';
+import { MATERIALES, material, presion, pintar, repintar, pintarPapel, crearHistorial, formatoLienzo, RISO_TINTAS, muestraPincel } from './pinceles.js';
 import { dialogoSubir } from './trabajos.js';
 import { dockTimer, undockTimer } from './timer.js';
+import { openFocus, focusAbierto } from './focus.js';
 import { MAX_BYTES } from '../api/_trabajo.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,14 +33,14 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   <div class="es-main">
     <aside class="es-ref" ${imgs.length ? '' : 'hidden'}>
       <div class="es-ref-head" role="button" aria-label="${t('es.ref.mover')}" title="${t('es.ref.mover')}"><span class="es-ref-drag" aria-hidden="true">⠿</span><span>${t('es.ref')}</span></div>
-      <div class="es-ref-img"><img alt=""></div>
+      <div class="es-ref-img"><img alt="" title="${t('ampliar')}"></div>
       ${imgs.length > 1 ? `<div class="es-ref-chips">${imgs.map((m, k) => `<button type="button" data-k="${k}"><img src="${esc(m.src)}" alt="">${esc(m.label)}</button>`).join('')}</div>` : ''}
     </aside>
     <div class="es-lienzo"><canvas width="${w}" height="${h}" aria-label="${t('es.lienzo')}"></canvas></div>
   </div>
   <div class="es-tools">
     <div class="es-mats" role="toolbar" aria-label="${t('es.materiales')}">
-      ${MATERIALES.map(m => `<button type="button" class="es-mat" data-tool="${m.id}" title="${t(`es.m.${m.id}`)}" aria-pressed="false"><span class="es-ic">${m.icon}</span><span>${t(`es.m.${m.id}`)}</span></button>`).join('')}
+      ${MATERIALES.map(m => `<button type="button" class="es-mat" data-tool="${m.id}" title="${t(`es.m.${m.id}`)}" aria-pressed="false"><img class="es-mu" src="${muestraPincel(m.id)}" alt="" width="66" height="22"><span class="es-mn"><span class="es-ic">${m.icon}</span><span class="es-nom">${t(`es.m.${m.id}`)}</span></span></button>`).join('')}
     </div>
     <div class="es-fila">
       <label class="es-rango">${t('es.tam')}<input type="range" min="0.3" max="3" step="0.05" value="1" data-in="size"></label>
@@ -90,10 +91,17 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   };
   const mostrarRef = on => { st.verRef = on && imgs.length > 0; el.classList.toggle('con-ref', st.verRef); el.querySelector('[data-a=ref]').setAttribute('aria-pressed', st.verRef); };
   verRef(st.ref); mostrarRef(st.verRef);
+  // un toque en la referencia la agranda (visor con zoom y flechas)
+  refImg.addEventListener('click', () => { if (imgs.length) openFocus(imgs, st.ref); });
 
   // ── Reloj: en celular se ancla entre el lienzo y las herramientas
   const mqDock = matchMedia('(max-width: 760px)');
-  const syncDock = () => { mqDock.matches ? dockTimer(el) : undockTimer(); };
+  // Acciones (deshacer, descargar, subir…): en escritorio van arriba junto a «Referencia» para dejarle el alto al lienzo.
+  const accEl = el.querySelector('.es-acc'), topAcc = el.querySelector('.es-top-acc'), estadoEl = el.querySelector('.es-estado');
+  const syncDock = () => {
+    mqDock.matches ? dockTimer(el) : undockTimer();
+    if (mqDock.matches) toolsEl.insertBefore(accEl, estadoEl); else topAcc.prepend(accEl);
+  };
   syncDock();
   if (mqDock.addEventListener) mqDock.addEventListener('change', syncDock);
   else mqDock.addListener?.(syncDock);
@@ -243,7 +251,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
     const mod = e.metaKey || e.ctrlKey;
     if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); accion(e.shiftKey ? 'rehacer' : 'deshacer'); }
     else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); accion('rehacer'); }
-    else if (e.key === 'Escape' && !document.querySelector('dialog[open]')) cerrar();
+    else if (e.key === 'Escape' && !document.querySelector('dialog[open]') && !focusAbierto()) cerrar();
   };
   document.addEventListener('keydown', tecla);
   async function accion(a) {

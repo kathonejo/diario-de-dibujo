@@ -594,25 +594,68 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
 .inst-draw.inst-riso .inst-ri{display:inline-block}
 .inst-draw.inst-riso .inst-sw:not(.inst-ri),.inst-draw.inst-holo .inst-colors{display:none}
 
-/* Barras de herramientas de dibujo (Dibujar en pantalla e Instalación): tamaño cómodo y fijo.
-   Los íconos y botones eran de 22px/30px aunque la ventana creciera, así que en pantallas grandes
-   o en pantalla completa se veían cada vez más chicos frente al lienzo. Ahora el mínimo táctil es
-   de 44px y, en pantallas grandes, la barra crece un poco con el ancho (sin depender del zoom ni del lienzo). */
-.estudio,.inst-draw{--tb:1}
-@media(min-width:1600px){.estudio,.inst-draw{--tb:1.2}}
-@media(min-width:2200px){.estudio,.inst-draw{--tb:1.5}}
-.es-ic,.inst-tool-ic{width:calc(28px*var(--tb));height:calc(28px*var(--tb))}
-.es-ic svg,.inst-tool-ic svg{width:calc(28px*var(--tb));height:calc(28px*var(--tb))}
-.es-mat,.inst-tool{min-width:calc(76px*var(--tb));min-height:calc(56px*var(--tb))}
-.es-mat{font-size:calc(.58rem*var(--tb))}
-.inst-tool{font-size:calc(.58rem*var(--tb));max-width:calc(96px*var(--tb))}
-.inst-tool-nom{font-size:inherit}
-.es-sw,.inst-sw{width:calc(44px*var(--tb));height:calc(44px*var(--tb))}
-.inst-sz{width:calc(52px*var(--tb));height:calc(52px*var(--tb))}
-.es-tools .es-b,.inst-acts .btn{min-height:calc(44px*var(--tb))}
-.es-otro input{width:calc(44px*var(--tb));height:calc(44px*var(--tb))}
+/* ── Dibujar en pantalla e Instalación: lienzo grande, referencia en la columna lateral y barra compacta ──
+   Tamaños de uso normal (no crecen con el ancho): íconos 20px, colores 34px (44px en pantallas táctiles). */
+.es-mu,.inst-tool .es-mu{display:block;width:66px;height:22px;object-fit:cover;border:1px solid rgba(255,255,255,.55);background:#F4EFE3;pointer-events:none}
+.es-mn{display:flex;align-items:center;justify-content:center;gap:.28rem;max-width:100%;min-width:0}
+.es-ic,.inst-tool-ic{width:18px;height:18px;flex:none}
+.es-ic svg,.inst-tool-ic svg{width:18px;height:18px}
+.es-nom,.inst-tool-nom{min-width:0;overflow:hidden;white-space:normal;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.es-mat,.inst-tool{min-width:84px;max-width:104px;min-height:0;padding:.28rem .3rem;gap:.22rem;font-size:.54rem;letter-spacing:.04em}
+.es-sw,.inst-sw{width:34px;height:34px}
+.es-otro input{width:34px;height:34px}
+@media(pointer:coarse){.es-sw,.inst-sw{width:44px;height:44px}.es-otro input{width:44px;height:44px}}
+.es-ref-img img{cursor:zoom-in}
+
+@media(min-width:761px){
+  /* Estudio */
+  body.en-estudio #timer:not(.movido):not(.timer-dock){left:.75rem;right:auto}
+  .estudio.con-ref .es-ref{padding-bottom:58px}
+  .es-top{padding:.28rem .75rem}
+  .es-tit strong{font-size:1.2rem}
+  .es-top .es-b{padding:.32rem .65rem;font-size:.6rem}
+  .es-main{padding:.5rem .75rem;gap:.7rem}
+  .es-ref{width:clamp(200px,24vw,420px);flex:none;gap:.45rem}
+  .es-ref-img{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+  .es-ref-img img{position:static;width:100%;height:auto;max-height:46vh;object-fit:contain}
+  .es-ref-chips{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;align-content:start;padding:0 2px 2px 0;scrollbar-width:thin}
+  .es-ref-chips button{flex-direction:column;align-items:stretch;gap:.2rem;padding:.2rem;font-size:.5rem;line-height:1.15;text-align:left;min-width:0;overflow:hidden}
+  .es-ref-chips img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+  .es-tools{padding:.4rem .75rem .5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
+  .es-mats{flex:1 1 100%;min-width:0}
+  .es-fila{flex:1 1 auto;gap:.4rem 1rem}
+  .es-top .es-acc{flex:none;flex-wrap:nowrap;margin-right:.4rem}
+  .es-top .es-acc .es-b{padding:.32rem .55rem}
+  .es-top .es-top-acc{flex:none;flex-wrap:nowrap;align-items:center}
+  .es-tools{position:relative}
+  .es-estado{position:absolute;right:.75rem;bottom:calc(100% + 6px);margin:0;padding:.3rem .6rem;background:var(--blue);border:1px solid #fff;z-index:5}
+  .es-estado:empty{display:none}
+  /* Instalación */
+  .inst-draw{padding:.4rem .6rem .5rem;gap:.4rem}
+  .inst-draw-top{flex-wrap:nowrap;gap:.8rem}
+  .inst-clock{font-size:1.5rem;padding:.1rem .7rem}
+  .inst-stage{grid-template-columns:clamp(190px,18vw,340px) minmax(0,1fr);gap:.6rem}
+  .inst-tools{padding:.4rem .6rem;gap:.4rem .9rem}
+  .inst-sz{width:40px;height:40px}
+  .inst-acts .btn{padding:.55rem .9rem;font-size:.66rem;min-height:0}
+}
 @media(max-width:760px){
-  .es-mat,.inst-tool{min-width:64px;max-width:none;min-height:56px;font-size:.52rem}
-  .es-sw,.inst-sw{width:44px;height:44px}
-  .es-otro input{width:44px;height:44px}
+  .es-mat,.inst-tool{min-width:78px;max-width:96px}
+  .es-mu{width:60px;height:20px}
+}
+
+/* Instalación en celular: cabecera más baja y referencia chica para que el lienzo gane alto */
+@media(max-width:720px){
+  .inst-draw{padding:.4rem .5rem .5rem;gap:.35rem}
+  .inst-draw-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .6rem}
+  .inst-draw-top .inst-tema-mini{grid-column:1 / -1;grid-row:2;gap:.5rem}
+  .inst-tema-mini img{width:26px;height:26px;flex:none}
+  .inst-tema-mini > div{min-width:0;flex:1}
+  .inst-tema-mini strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
+  .inst-tema-mini small{font-size:.58rem}
+  .inst-clock{font-size:1.35rem;padding:.1rem .6rem;min-width:0}
+  .inst-ref-side{height:clamp(84px,11dvh,110px);max-height:110px}
+  .inst-sz{width:40px;height:40px}
+  .inst-tools{padding:.4rem .5rem;gap:.4rem .6rem}
+  .inst-acts .btn{padding:.5rem .6rem;font-size:.62rem;min-height:0}
 }

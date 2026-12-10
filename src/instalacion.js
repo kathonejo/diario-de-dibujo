@@ -1,6 +1,6 @@
 /** Modo instalación · kiosco táctil */
 import { fillPaper } from './brushes.js';
-import { MATERIALES, material, presion, pintarTrazo, RISO_TINTAS } from './pinceles.js';
+import { MATERIALES, material, presion, pintarTrazo, RISO_TINTAS, muestraPincel } from './pinceles.js';
 import { loadDrawingStrokes, muralGrid, prefersReducedMotion } from './timelapse.js';
 import { createMuralTimelapse } from './muralTimelapse.js';
 import { t, tError, tColor, fechaLarga, localizarDia, temaIndice, selectorHTML, getLang } from './i18n.js';
@@ -254,7 +254,7 @@ async function pantallaDibujo(app, ctx) {
     </div>
     <div class="inst-tools">
       <div class="inst-brushes" id="inst-brushes" role="toolbar" aria-label="${t('i.herramientas')}">
-        ${MATERIALES.map((h,i) => `<button type="button" class="inst-tool${i===0?' on':''}" data-tool="${h.id}" title="${t(`tool.${h.id}`)}"><span class="inst-tool-ic">${h.icon}</span><span class="inst-tool-nom">${t(`tool.${h.id}`)}</span></button>`).join('')}
+        ${MATERIALES.map((h,i) => `<button type="button" class="inst-tool${i===0?' on':''}" data-tool="${h.id}" title="${t(`tool.${h.id}`)}"><img class="es-mu" src="${muestraPincel(h.id)}" alt="" width="66" height="22"><span class="es-mn"><span class="inst-tool-ic">${h.icon}</span><span class="inst-tool-nom">${t(`tool.${h.id}`)}</span></span></button>`).join('')}
       </div>
       <div class="inst-sizes" id="inst-sizes" role="toolbar" aria-label="${t('i.grosor')}">
         ${TAMANOS.map((s,i) => `<button type="button" class="inst-sz${i===2?' on':''}" data-sz="${s.sz}" title="${t(`sz.${s.id}`)}" aria-label="${t(`sz.${s.id}`)}"><i style="width:${s.px}px;height:${s.px}px"></i></button>`).join('')}

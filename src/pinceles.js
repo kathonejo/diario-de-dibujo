@@ -283,6 +283,28 @@ export function pintarTrazo(c2, stroke, tono = 'blanco') {
   return pintar(c2, { tool, color, size, alpha, points }, tono);
 }
 
+/** Muestra del trazo de cada pincel, pintada con el pincel real sobre papel (data URL, queda en caché). */
+const _muestras = new Map();
+export function muestraPincel(id) {
+  if (_muestras.has(id)) return _muestras.get(id);
+  const m = material(id), W = 132, H = 44;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  const tono = id === 'tiza' ? 'entonado' : 'blanco';
+  pintarPapel(c, tono);
+  const curva = (y0, amp, x0 = 10, x1 = W - 10) => Array.from({ length: 30 }, (_, i) => ({ x: x0 + (x1 - x0) * i / 29, y: y0 + Math.sin(i / 29 * Math.PI * 1.6) * amp, pr: 0.55 }));
+  if (m.borra) { // las gomas se muestran abriendo una franja de lápiz
+    pintar(c, { tool: 'pincel', color: '#2B2B30', size: 0.7, points: curva(H / 2, 0, 6, W - 6) }, tono);
+    pintar(c, { tool: id, size: 0.7, points: Array.from({ length: 12 }, (_, i) => ({ x: W * 0.42 + i * 1.5, y: 3 + i / 11 * (H - 6), pr: 0.6 })) }, tono);
+  } else {
+    pintar(c, { tool: id, color: m.pig || '#2B2B30', size: 0.4, points: curva(H / 2, H * 0.17) }, tono);
+  }
+  let url = '';
+  try { url = cv.toDataURL('image/png'); } catch {}
+  _muestras.set(id, url);
+  return url;
+}
+
 /** Historial con deshacer/rehacer. Guarda trazos; las fotos del lienzo son solo un atajo. */
 export function crearHistorial(limiteFotos = 12) {
   const h = { trazos: [], rehacer: [], fotos: new Map() };
