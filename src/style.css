@@ -539,7 +539,7 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
 @media(min-width:760px){.dato{grid-template-columns:minmax(220px,300px) 1fr}}
 
 /* Visor a pantalla completa */
-.focus{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;height:100dvh;background:#1d4fb8;background:radial-gradient(circle at 50% 40%,#2f6fe8,#1b49ad);color:var(--ink);overflow:hidden;overscroll-behavior:contain;font-family:var(--mono)}
+.focus{position:fixed;inset:0;z-index:120;width:100vw;height:100vh;height:100dvh;background:#1d4fb8;background:radial-gradient(circle at 50% 40%,#2f6fe8,#1b49ad);color:var(--ink);overflow:hidden;overscroll-behavior:contain;font-family:var(--mono)}
 .f-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:62px 8px 84px;touch-action:none;overflow:hidden;cursor:grab;-webkit-user-select:none;user-select:none}
 .focus.con-zoom .f-stage{cursor:move}
 .f-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:3px;box-shadow:0 10px 40px rgba(6,24,80,.35);will-change:transform;-webkit-user-drag:none;pointer-events:none}
