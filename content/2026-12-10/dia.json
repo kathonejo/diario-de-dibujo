@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-12-10",
+  "tema": "Tema técnico + creatividad (jueves, diciembre: el color): fabricar tus propias gamas — verdes y rojos por superposición, rojo y verde como complementarios, ramo inventado",
+  "frase": {
+    "texto": "Tírate y aparecerá la red.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 35)",
+    "firma": "Julia Cameron, El camino del artista, 1992"
+  },
+  "mision": "Lanzarte a mezclar sin tener el lápiz «justo»: el color que te falta aparece cuando superponés capas.",
+  "paleta": [
+    {
+      "nombre": "Rojo bermellón",
+      "hex": "#E33019"
+    },
+    {
+      "nombre": "Granate",
+      "hex": "#921F0C"
+    },
+    {
+      "nombre": "Verde hoja",
+      "hex": "#48BF49"
+    },
+    {
+      "nombre": "Verde menta claro",
+      "hex": "#9BD88B"
+    },
+    {
+      "nombre": "Verde bosque",
+      "hex": "#32863B"
+    }
+  ],
+  "datos": [
+    {
+      "texto": "Gama de verdes: verdes fabricados superponiendo amarillo y azul",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "47 del PDF («Gama de verdes»)",
+      "imagen": "lapices-pag47.webp",
+      "titulo": "Gama de verdes",
+      "fuente_corta": "Así se pinta con lápices de colores, pág. 48"
+    },
+    {
+      "texto": "Gama de rojos: escala de rojos por capas, del claro al oscuro",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "49 del PDF («Gama de rojos»)",
+      "imagen": "lapices-pag49.webp",
+      "titulo": "Gama de rojos",
+      "fuente_corta": "Así se pinta con lápices de colores, pág. 50"
+    },
+    {
+      "texto": "Ramo de flores: rojos y verdes complementarios aplicados juntos",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "117 del PDF (107 impresa, fig. 600)",
+      "imagen": "granlibro-pag117.webp",
+      "titulo": "Ramo de flores",
+      "fuente_corta": "El gran libro del dibujo, pág. 167"
+    }
+  ],
+  "registro": "pictórico tipo v4 (cuadrado)",
+  "moodboard": "moodboard.webp",
+  "generador": "Generador de imágenes de Grok Bot (ChatGPT no disponible: adjuntar archivos bloqueado, errores 403)",
+  "etiqueta": "Jueves · Color",
+  "titulo": "Gamas de verdes y rojos",
+  "bajada": "El color que falta aparece en las capas."
+}
