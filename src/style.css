@@ -580,3 +580,9 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
 .bajada{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.3;margin:-.15rem 0 .8rem;max-width:34em;color:var(--ink)}
 .bajada + .badge-gen{margin-top:0}
 .dato-tit{font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.2;letter-spacing:0;text-transform:none;margin:0 0 .45rem;color:var(--ink)}
+
+/* Encabezado «Querido diario de dibujo» (cuando el día trae practica/titulo) */
+.qd{margin:0 0 .4rem}
+.qd-fecha{margin:0 0 .9rem}
+.qd-hola{font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,7vw,3.8rem);line-height:1;margin:.1rem 0 .35rem;padding-left:.08em;color:var(--ink)}
+.dia h1.qd-practica{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4.2vw,2.6rem);line-height:1.15;margin:0 0 .9rem;max-width:22em}

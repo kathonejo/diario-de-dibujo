@@ -155,7 +155,7 @@ async function dia(f) {
   const album = TR[f] || [], mod = puedeModerar();
   document.title = `${d.tema} · ${t('site')}`;
   app.innerHTML = `<article class="dia">
-    ${encabezadoDiaHTML(d, largo(f))}${genBadge(d)}
+    ${encabezadoDiaHTML(d, largo(f), f)}${genBadge(d)}
     <div class="acciones"><button class="btn" id="focus-btn">${t('focus')}</button><button class="btn sec" id="dibujar-btn">${t('es.abrir')}</button><button class="btn sec" id="subir-btn">${t('subir')}</button></div>
     <figure class="mood grande"><img src="${img(f, d.moodboard)}" alt="${t('moodboard.alt', { tema: esc(d.tema) })}" data-zoom="dia" data-i="0"><figcaption>${t('foto1')}</figcaption></figure>
     ${normPaleta(d.paleta).length ? `<section class="paleta-sec"><h3>${t('paleta')}</h3>${paletaHTML(d.paleta)}<p class="hint">${t('paleta.hint')}</p></section>` : ''}
