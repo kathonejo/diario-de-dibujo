@@ -434,6 +434,7 @@ export function localizarDia(d, lang = current) {
   const out = { ...d, _es: d };
   if (tr.tema) out.tema = tr.tema;
   if (tr.mision) out.mision = tr.mision;
+  for (const k of ['etiqueta', 'titulo', 'bajada']) if (tr[k]) out[k] = tr[k];
   if (d.frase && tr.frase) out.frase = { ...d.frase, ...Object.fromEntries(Object.entries(tr.frase).filter(([, v]) => v)) };
   if (tr.paleta && d.paleta) out.paleta = traducirPaleta(d.paleta, tr.paleta);
   if (Array.isArray(d.datos) && Array.isArray(tr.datos)) {

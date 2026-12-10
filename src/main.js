@@ -7,6 +7,7 @@ import { principal } from '../api/_trabajo.js';
 import { instalacion, leaveInstalacion } from './instalacion.js';
 import { montarConejito } from './conejito.js';
 import { autoriaHTML, autoriaTexto } from '../api/_autoria.js';
+import { encabezadoDiaHTML, firmaFrase, fuenteCorta } from './titulo.js';
 import { t, initLang, fechaLarga, nombreMes, iniciales, localizarDia, temaIndice } from './i18n.js';
 import { pie } from './pie.js';
 initLang();
@@ -27,7 +28,8 @@ const getDia = f => fetch(`/content/${f}/dia.json`).then(r => r.ok ? r.json() : 
 
 function frase(d) {
   if (!d?.frase?.texto) return '';
-  return `<blockquote class="frase"><p>“${esc(d.frase.texto)}”</p>${d.frase.autor ? `<cite>— ${esc(d.frase.autor)}</cite>` : ''}</blockquote>`;
+  const firma = firmaFrase(d);
+  return `<blockquote class="frase"><p>“${esc(d.frase.texto)}”</p>${firma ? `<cite>— ${esc(firma)}</cite>` : ''}</blockquote>`;
 }
 
 function normPaleta(p) {
@@ -153,14 +155,14 @@ async function dia(f) {
   const album = TR[f] || [], mod = puedeModerar();
   document.title = `${d.tema} · ${t('site')}`;
   app.innerHTML = `<article class="dia">
-    <p class="eyebrow">${largo(f)}</p><h1>${esc(d.tema)}</h1>${genBadge(d)}
+    ${encabezadoDiaHTML(d, largo(f))}${genBadge(d)}
     <div class="acciones"><button class="btn" id="focus-btn">${t('focus')}</button><button class="btn sec" id="dibujar-btn">${t('es.abrir')}</button><button class="btn sec" id="subir-btn">${t('subir')}</button></div>
     <figure class="mood grande"><img src="${img(f, d.moodboard)}" alt="${t('moodboard.alt', { tema: esc(d.tema) })}" data-zoom="dia" data-i="0"><figcaption>${t('foto1')}</figcaption></figure>
     ${normPaleta(d.paleta).length ? `<section class="paleta-sec"><h3>${t('paleta')}</h3>${paletaHTML(d.paleta)}<p class="hint">${t('paleta.hint')}</p></section>` : ''}
     <div class="dos">${frase(d)}<div class="mision card"><h3>${t('mision')}</h3><p>${esc(d.mision)}</p></div></div>
     ${d.datos?.length ? `<h2>${t('datos')}</h2><div class="datos">${(k => d.datos.map(x => `<div class="dato card">
       ${x.imagen ? `<button type="button" class="thumb" data-zoom="dia" data-i="${++k.n}" aria-label="${t('ampliar')}" title="${t('ampliar')}"><img loading="lazy" src="${img(f, x.imagen)}" alt="${t('ref.alt', { libro: esc(x.libro), p: esc(x.pagina) })}"><span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>` : ''}
-      <div><p>${esc(x.texto)}</p><p class="credito">${esc(x.libro)}${x.pagina ? t('credito.pag', { p: esc(x.pagina) }) : ''}</p></div></div>`).join(''))({ n: 0 })}</div>` : ''}
+      <div>${x.titulo ? `<h3 class="dato-tit">${esc(x.titulo)}</h3>` : ''}<p>${esc(x.texto)}</p><p class="credito">${fuenteCorta(x) ? esc(fuenteCorta(x)) : `${esc(x.libro)}${x.pagina ? t('credito.pag', { p: esc(x.pagina) }) : ''}`}</p></div></div>`).join(''))({ n: 0 })}</div>` : ''}
     <section class="mi-trabajo album" id="album"><h2>${t('album')}</h2>${album.length ? `<div class="trabajos">${album.map((tr, i) => figTrabajo(tr, t('album.alt', { a: esc(tr.autor || (tr.publica ? '' : 'Kathonejo')), f }), mod, i)).join('')}</div>` : `<p class="vacio-t">${t('album.vacio')}</p>`}
       <button class="btn sec" id="album-btn">${t('album.subir')}</button></section>
     <nav class="pn">${prev ? `<a href="/dia/${prev.fecha}">← ${esc(temaIndice(prev))}</a>` : '<span></span>'}${next ? `<a href="/dia/${next.fecha}">${esc(temaIndice(next))} →</a>` : '<span></span>'}</nav>

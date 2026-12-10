@@ -1,9 +1,13 @@
 {
   "fecha": "2026-12-09",
   "tema": "Tema técnico (miércoles, diciembre: el color): color y distancia — perspectiva del color (cerca cálido, saturado y contrastado; lejos frío, claro y desaturado), valor dentro de un solo color y paisaje en tres planos",
+  "etiqueta": "Miércoles · Color",
+  "titulo": "Color y distancia",
+  "bajada": "Lo cercano, cálido. Lo lejano, frío.",
   "frase": {
     "texto": "Los artistas son visionarios. Nuestra práctica habitual se basa en la fe: vemos con claridad un objetivo creativo que resplandece en la distancia y nos movemos hacia él.",
-    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 30)"
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 30)",
+    "firma": "Julia Cameron, El camino del artista, 1992"
   },
   "mision": "Pintar la distancia: que lo lejano resplandezca suave y frío, y que lo cercano se acerque cálido y con contraste.",
   "paleta": [
@@ -34,19 +38,25 @@
       "texto": "Efectos de la perspectiva: los colores fríos y suaves alejan, los cálidos y contrastados acercan; el fondo se aclara y pierde detalle.",
       "libro": "Esbozar y dibujar",
       "pagina": "67 del PDF (130-131 impresas, «Paisajes: Espacio y distancia»)",
-      "imagen": "esbozar-pag67.webp"
+      "imagen": "esbozar-pag67.webp",
+      "titulo": "Lo frío aleja, lo cálido acerca",
+      "fuente_corta": "Esbozar y dibujar, pág. 130"
     },
     {
       "texto": "Demostración paso a paso con lápices de colores: fondo claro y fresco primero, capas más intensas adelante para crear profundidad.",
       "libro": "Esbozar y dibujar",
       "pagina": "71 del PDF (138-139 impresas, «Demostración práctica: Espacio y luz»)",
-      "imagen": "esbozar-pag71.webp"
+      "imagen": "esbozar-pag71.webp",
+      "titulo": "Capas de atrás hacia adelante",
+      "fuente_corta": "Esbozar y dibujar, pág. 138"
     },
     {
       "texto": "Diez degradados de un solo lápiz por presión: el valor dentro de un mismo color (fig. 126).",
       "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
       "pagina": "86 del PDF (87 impresa)",
-      "imagen": "lapices-pag86.webp"
+      "imagen": "lapices-pag86.webp",
+      "titulo": "Diez valores con un solo lápiz",
+      "fuente_corta": "Así se pinta con lápices de colores, pág. 87"
     }
   ],
   "registro": "pictórico tipo v4",
