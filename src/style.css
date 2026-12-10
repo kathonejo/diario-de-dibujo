@@ -586,3 +586,33 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
 .qd-fecha{margin:0 0 .9rem}
 .qd-hola{font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,7vw,3.8rem);line-height:1;margin:.1rem 0 .35rem;padding-left:.08em;color:var(--ink)}
 .dia h1.qd-practica{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4.2vw,2.6rem);line-height:1.15;margin:0 0 .9rem;max-width:22em}
+
+/* Pinceles nuevos: tintas Risografía y selector de color oculto en el holográfico */
+.es-ri,.inst-ri{display:none}
+.estudio.es-riso .es-ri{display:inline-block}
+.estudio.es-riso .es-sw:not(.es-ri),.estudio.es-riso .es-otro,.estudio.es-holo .es-colores{display:none}
+.inst-draw.inst-riso .inst-ri{display:inline-block}
+.inst-draw.inst-riso .inst-sw:not(.inst-ri),.inst-draw.inst-holo .inst-colors{display:none}
+
+/* Barras de herramientas de dibujo (Dibujar en pantalla e Instalación): tamaño cómodo y fijo.
+   Los íconos y botones eran de 22px/30px aunque la ventana creciera, así que en pantallas grandes
+   o en pantalla completa se veían cada vez más chicos frente al lienzo. Ahora el mínimo táctil es
+   de 44px y, en pantallas grandes, la barra crece un poco con el ancho (sin depender del zoom ni del lienzo). */
+.estudio,.inst-draw{--tb:1}
+@media(min-width:1600px){.estudio,.inst-draw{--tb:1.2}}
+@media(min-width:2200px){.estudio,.inst-draw{--tb:1.5}}
+.es-ic,.inst-tool-ic{width:calc(28px*var(--tb));height:calc(28px*var(--tb))}
+.es-ic svg,.inst-tool-ic svg{width:calc(28px*var(--tb));height:calc(28px*var(--tb))}
+.es-mat,.inst-tool{min-width:calc(76px*var(--tb));min-height:calc(56px*var(--tb))}
+.es-mat{font-size:calc(.58rem*var(--tb))}
+.inst-tool{font-size:calc(.58rem*var(--tb));max-width:calc(96px*var(--tb))}
+.inst-tool-nom{font-size:inherit}
+.es-sw,.inst-sw{width:calc(44px*var(--tb));height:calc(44px*var(--tb))}
+.inst-sz{width:calc(52px*var(--tb));height:calc(52px*var(--tb))}
+.es-tools .es-b,.inst-acts .btn{min-height:calc(44px*var(--tb))}
+.es-otro input{width:calc(44px*var(--tb));height:calc(44px*var(--tb))}
+@media(max-width:760px){
+  .es-mat,.inst-tool{min-width:64px;max-width:none;min-height:56px;font-size:.52rem}
+  .es-sw,.inst-sw{width:44px;height:44px}
+  .es-otro input{width:44px;height:44px}
+}

@@ -1,6 +1,6 @@
 /** Modo instalación · kiosco táctil */
 import { fillPaper } from './brushes.js';
-import { MATERIALES, material, presion, pintarTrazo } from './pinceles.js';
+import { MATERIALES, material, presion, pintarTrazo, RISO_TINTAS } from './pinceles.js';
 import { loadDrawingStrokes, muralGrid, prefersReducedMotion } from './timelapse.js';
 import { createMuralTimelapse } from './muralTimelapse.js';
 import { t, tError, tColor, fechaLarga, localizarDia, temaIndice, selectorHTML, getLang } from './i18n.js';
@@ -261,6 +261,7 @@ async function pantallaDibujo(app, ctx) {
       </div>
       <div class="inst-colors" id="inst-colors" role="toolbar" aria-label="${t('paleta')}">
         ${colores.map((c,i) => `<button type="button" class="inst-sw${i===0?' on':''}" data-hex="${c.hex}" title="${esc(tColor(c.nom))}" style="--c:${c.hex}"></button>`).join('')}
+        ${RISO_TINTAS.map(r => `<button type="button" class="inst-sw inst-ri" data-hex="${r.hex}" title="${t('riso.' + r.id)}" aria-label="${t('riso.' + r.id)}" style="--c:${r.hex}"></button>`).join('')}
       </div>
       <div class="inst-acts">
         <button type="button" class="btn sec" id="inst-fondo">${t('i.fondo')}</button>
@@ -386,9 +387,18 @@ async function pantallaDibujo(app, ctx) {
   canvas.style.touchAction = 'none';
 
   const drawEl = app.querySelector('.inst-draw');
+  let colorAntesRiso = null;
+  const marcarColor = () => document.querySelectorAll('.inst-sw').forEach(x => x.classList.toggle('on', x.dataset.hex === color && getComputedStyle(x).display !== 'none'));
   function marcarHerramienta() {
     document.querySelectorAll('.inst-tool').forEach(x => x.classList.toggle('on', x.dataset.tool === tool));
     drawEl.classList.toggle('borrando', !!material(tool).borra);
+    // Risografía: aparecen las tintas clásicas; al salir se vuelve al color anterior
+    const esRiso = tool === 'riso', estaba = drawEl.classList.contains('inst-riso');
+    drawEl.classList.toggle('inst-riso', esRiso);
+    drawEl.classList.toggle('inst-holo', tool === 'holo' || tool === 'holorosa');
+    if (esRiso && !estaba) { colorAntesRiso = color; color = RISO_TINTAS[0].hex; }
+    else if (!esRiso && estaba && colorAntesRiso) { color = colorAntesRiso; colorAntesRiso = null; }
+    marcarColor();
   }
   document.getElementById('inst-brushes').onclick = e => {
     const b = e.target.closest('[data-tool]'); if (!b) return;
@@ -403,7 +413,7 @@ async function pantallaDibujo(app, ctx) {
   document.getElementById('inst-colors').onclick = e => {
     const b = e.target.closest('[data-hex]'); if (!b) return;
     color = b.dataset.hex;
-    document.querySelectorAll('.inst-sw').forEach(x => x.classList.toggle('on', x === b));
+    marcarColor();
     if (material(tool).borra) {
       tool = 'grafito';
       marcarHerramienta();

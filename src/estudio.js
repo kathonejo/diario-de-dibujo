@@ -1,6 +1,6 @@
 /** Estudio del día: dibujar en pantalla al lado de la referencia, y subir el dibujo al Álbum del día. */
 import { t } from './i18n.js';
-import { MATERIALES, material, presion, pintar, repintar, pintarPapel, crearHistorial, formatoLienzo } from './pinceles.js';
+import { MATERIALES, material, presion, pintar, repintar, pintarPapel, crearHistorial, formatoLienzo, RISO_TINTAS } from './pinceles.js';
 import { dialogoSubir } from './trabajos.js';
 import { dockTimer, undockTimer } from './timer.js';
 import { MAX_BYTES } from '../api/_trabajo.js';
@@ -46,6 +46,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
       <label class="es-rango">${t('es.opac')}<input type="range" min="0.1" max="1" step="0.05" value="1" data-in="alpha"></label>
       <div class="es-colores" role="toolbar" aria-label="${t('paleta')}">
         ${colores.map(c => `<button type="button" class="es-sw" data-c="${c.hex}" title="${esc(c.nombre || c.hex)}" style="--c:${c.hex}"></button>`).join('')}
+        ${RISO_TINTAS.map(r => `<button type="button" class="es-sw es-ri" data-c="${r.hex}" title="${t('riso.' + r.id)}" aria-label="${t('riso.' + r.id)}" style="--c:${r.hex}"></button>`).join('')}
         <button type="button" class="es-sw es-pig" data-c="" title="${t('es.pigmento')}"></button>
         <label class="es-otro" title="${t('es.color')}"><input type="color" data-in="color" value="#2b2b30"><span>${t('es.color')}</span></label>
       </div>
@@ -160,11 +161,17 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
     const pig = el.querySelector('.es-pig'); pig.style.setProperty('--c', m.pig || '#888'); pig.hidden = !m.pig; pig.dataset.c = m.pig || '';
     el.querySelector('[data-in=color]').value = st.color.toLowerCase();
     el.classList.toggle('borrando', !!m.borra);
+    el.classList.toggle('es-riso', m.id === 'riso'); // muestra las tintas Riso en lugar de la paleta
+    el.classList.toggle('es-holo', m.id === 'holo' || m.id === 'holorosa'); // el holográfico trae su propio color
+    if (m.id === 'riso') pig.hidden = true;
   };
   el.querySelector('.es-mats').onclick = e => {
     const b = e.target.closest('[data-tool]'); if (!b) return;
     const m = material(b.dataset.tool); st.tool = m.id;
-    if (m.pig) st.color = m.pig; // cada material trae su pigmento; después se puede cambiar
+    if (m.conserva) { // plastilina: usa el color elegido; si venía el pigmento de otro material, toma el de la paleta del día
+      const venia = MATERIALES.some(x => x.pig && x.pig.toUpperCase() === st.color.toUpperCase()) && !colores.some(c => c.hex.toUpperCase() === st.color.toUpperCase());
+      if (venia) st.color = colores[0]?.hex || m.pig;
+    } else if (m.pig) st.color = m.pig; // cada material trae su pigmento; después se puede cambiar
     marcar();
   };
   el.querySelector('.es-colores').onclick = e => {

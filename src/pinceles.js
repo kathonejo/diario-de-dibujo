@@ -5,6 +5,9 @@
  * goma moldeable (abrir luces) y difumino. Todo es determinista: el mismo trazo pinta igual al rehacer.
  */
 import { paintStroke, fillPaper, PAPER, resampleByDistance, fillRibbonSimple, strokeRibbonEdge, rgba, hash } from './brushes.js';
+import { plastilina, riso, holografico, RISO_TINTAS } from './pinceles-extra.js';
+
+export { RISO_TINTAS };
 
 export const PAPELES = { blanco: PAPER, entonado: '#C9B99B' };
 
@@ -25,6 +28,10 @@ export const MATERIALES = [
   { id: 'goma', borra: true, icon: ic('<path d="M5 15l7-7 5 5-4 4H8l-3-2z"/><path d="M8 18h11"/>') },
   { id: 'moldeable', borra: true, icon: ic('<path d="M6 9c2-4 9-5 12-1 2.5 3.3 0 8-4 8.5-3 .4-5-1.5-7.5-1C4.5 15.6 4 11 6 9z"/><path d="M9 11.5c1.5-1 3-1 4.5 0"/>') },
   { id: 'difumino', borra: true, icon: ic('<path d="M17.5 3.5l3 3L9 18l-4.5 1.5L6 15z"/><path d="M3 21.5c3-.5 5-1 8-2.5" stroke-dasharray="1 2.5"/>') },
+  { id: 'plastilina', conserva: true, pig: '#E8708A', icon: ic('<path d="M4.5 15.5c-1.8-2.6-.6-6.3 2.8-7 1.4-3 5.8-3.4 7.6-.6 3-.4 5.4 2.2 4.6 5-.2 3.2-3.4 4.8-6.2 4.2-3 1.2-6.7.8-8.8-1.6z"/><path d="M8.5 9.5c1-.8 2.2-1 3.3-.7"/>') },
+  { id: 'riso', pig: '#FF48B0', icon: ic('<circle cx="9" cy="10" r="5.2"/><circle cx="15" cy="14" r="5.2"/>') },
+  { id: 'holo', pig: '#C9D2E6', icon: ic('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>') },
+  { id: 'holorosa', pig: '#FFB6D5', icon: ic('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M5.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>') },
 ];
 export const material = id => MATERIALES.find(m => m.id === id) || MATERIALES[0];
 
@@ -237,6 +244,10 @@ export function pintar(c2, st, tono = 'blanco') {
   else if (m.id === 'goma') goma(c2, pts, size, tono, alpha);
   else if (m.id === 'moldeable') moldeable(c2, pts, size, tono, alpha);
   else if (m.id === 'difumino') difumino(c2, pts, size, alpha);
+  else if (m.id === 'plastilina') plastilina(c2, pts, st.color, size);
+  else if (m.id === 'riso') riso(c2, pts, st.color, size);
+  else if (m.id === 'holo') holografico(c2, pts, 'clasico', size);
+  else if (m.id === 'holorosa') holografico(c2, pts, 'rosa', size);
   c2.restore();
 }
 
@@ -249,6 +260,7 @@ const FONDO_DE = {
   acuarela: 'acuarela', aguada: 'acuarela', humedo: 'acuarela', acuarelable: 'acuarela',
   carbonilla: 'carbonilla', carbon: 'carbonilla', seco: 'carbonilla', sanguina: 'carbonilla', tiza: 'carbonilla',
   goma: 'goma', moldeable: 'goma', difumino: 'goma',
+  plastilina: 'tinta', riso: 'acuarela', holo: 'acuarela', holorosa: 'acuarela',
 };
 
 export function motorFondo(tool) {
