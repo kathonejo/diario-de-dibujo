@@ -686,3 +686,19 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
   .dia-v2 .datos{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
   .dia-v2 .dato{grid-template-columns:1fr}
 }
+
+/* Reloj: píldora blanca con letra y botones azules, para que se lea siempre aunque flote sobre el contenido */
+.timer{background:#fff;color:var(--blue);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(8,28,90,.38);-webkit-backdrop-filter:none;backdrop-filter:none}
+.timer:not(.on) .t-time{opacity:1}
+.timer button{color:var(--blue);background:rgba(32,86,205,.12)}
+.timer button:hover{background:rgba(32,86,205,.22)}
+.timer button:focus-visible{outline:2px solid var(--blue)}
+.timer .t-go{background:var(--blue);color:#fff}
+.timer .t-go:hover{background:var(--blue);opacity:.9}
+.t-pre{background:#fff;border:1px solid rgba(32,86,205,.35);box-shadow:0 8px 22px rgba(8,28,90,.32)}
+.timer .t-pre button.sel{background:var(--blue);color:#fff}
+.t-bar{background:rgba(32,86,205,.18)}
+.t-bar i{background:var(--blue)}
+.timer.arrastrando{box-shadow:0 12px 28px rgba(8,28,90,.45)}
+.timer.fin{animation:timerFin 1s 4}
+@keyframes timerFin{50%{background:#cfe0ff}}
