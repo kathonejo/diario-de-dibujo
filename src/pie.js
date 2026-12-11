@@ -14,5 +14,6 @@ export function pie() {
       <h2 class="site-contact-h">${t('contact.h')}</h2>
       <nav class="site-contact-links" aria-label="${t('contact.redes')}">${links}</nav>
     </div>
+    <p class="site-legal"><a href="/normas">${t('pie.normas')}</a></p>
   </footer>`;
 }

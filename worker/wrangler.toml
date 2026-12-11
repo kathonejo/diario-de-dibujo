@@ -1,0 +1,18 @@
+name = "diario-comunidad"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Origen permitido para CORS (el sitio y sus previews de Vercel).
+[vars]
+ORIGENES = "https://diario-de-dibujo.vercel.app,http://localhost:5173,http://localhost:4173"
+ORIGEN_PREVIEW = "^https://diario-de-dibujo-[a-z0-9-]+\\.vercel\\.app$"
+SITIO = "https://diario-de-dibujo.vercel.app"
+HOSTS_DEV = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "diario-comunidad"
+# Al crear la base con `wrangler d1 create diario-comunidad`, pegar acá el id que devuelve.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Secreto (no va en este archivo): ADMIN_TOKEN  ->  wrangler secret put ADMIN_TOKEN

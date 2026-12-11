@@ -10,6 +10,7 @@ import { autoriaHTML, autoriaTexto } from '../api/_autoria.js';
 import { encabezadoDiaHTML, firmaFrase, fuenteCorta } from './titulo.js';
 import { t, initLang, fechaLarga, nombreMes, iniciales, localizarDia, temaIndice } from './i18n.js';
 import { pie } from './pie.js';
+import { comunidad, esRutaComunidad, engancharComunidad } from './comunidad/index.js';
 initLang();
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -185,6 +186,7 @@ async function route({ scroll = true } = {}) {
   if (!localStorage.getItem('timer') || !JSON.parse(localStorage.getItem('timer')).running) document.title = t('site');
   if (p.startsWith('/instalacion')) await instalacion(app);
   else if (m) await dia(m[1]);
+  else if (esRutaComunidad(p)) await comunidad(app, p);
   else if (p.startsWith('/diario') || p.startsWith('/obra') || p.startsWith('/dias')) {
     if (p.startsWith('/obra') || p.startsWith('/dias')) history.replaceState(null, '', '/diario');
     await diario();
@@ -211,4 +213,5 @@ document.addEventListener('langchange', () => route({ scroll: false }));
 // Al cruzar el ancho de escritorio, la página del día se vuelve a armar con el layout que le toca.
 mqV2.addEventListener?.('change', () => { if (/^\/dia\//.test(location.pathname)) route({ scroll: false }); });
 initTimer(document.getElementById('timer'));
+engancharComunidad();
 route();

@@ -1,0 +1,21 @@
+{
+  "name": "diario-comunidad-worker",
+  "version": "1.0.0",
+  "description": "Comunidad del Diario de dibujo (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787 --var HOSTS_DEV:localhost:5173,localhost:8099",
+    "db:local": "wrangler d1 execute diario-comunidad --local --file=schema.sql",
+    "db:remoto": "wrangler d1 execute diario-comunidad --remote --file=schema.sql",
+    "deploy": "wrangler deploy",
+    "e2e": "./e2e-local.sh"
+  },
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261208.1": true,
+    "esbuild@0.28.2": true
+  },
+  "private": true
+}

@@ -68,7 +68,10 @@ export function dialogoSubir(fecha, onDone, { album = false, archivo = null } = 
       const extra = { web }; // todos suben igual al álbum (build in public)
       const r = await upload(`trabajos/${fecha}/${id}.${ext}`, blob, { access: 'public', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify(extra), contentType: blob.type });
       const res = await fetch('/api/trabajos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...extra, fecha, id, url: r.url, nota: d.querySelector('textarea').value, autor, red }) });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'No se pudo guardar');
+      const guardado = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(guardado.error || 'No se pudo guardar');
+      // La comunidad escucha esto para sumar a la racha de quien tiene cuenta.
+      document.dispatchEvent(new CustomEvent('trabajo-subido', { detail: { fecha, url: guardado.url || r.url } }));
       est.textContent = t('up.listo'); await getTrabajos(true); d.close(); onDone?.();
     } catch (err) {
       const m = String(err?.message || '');
