@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-11",
+  "etiqueta": "Viernes · Integración",
+  "titulo": "Una cebolla por capas",
+  "practica": "una cebolla por capas",
+  "bajada": "Tu vida también se hace capa a capa.",
+  "tema": "Integración (viernes, diciembre: el color): un motivo de principio a fin por capas — encaje, valor en grafito debajo, capas de color de claro a oscuro, sombra sin negro con el complementario y pulido final, en una cebolla morada (Allium cepa)",
+  "frase": {
+    "texto": "Siendo seres creativos, nuestras vidas se convierten en nuestra obra de arte.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 39)",
+    "firma": "Julia Cameron, El camino del artista, 1992"
+  },
+  "mision": "Construir una obra entera capa a capa, como se construye una vida: ninguna capa sola es la obra, todas juntas sí.",
+  "paleta": [
+    {
+      "nombre": "Violeta profundo",
+      "hex": "#6828B0"
+    },
+    {
+      "nombre": "Púrpura ciruela",
+      "hex": "#812CA4"
+    },
+    {
+      "nombre": "Ámbar dorado",
+      "hex": "#F5C357"
+    },
+    {
+      "nombre": "Verde lima",
+      "hex": "#A4D32F"
+    },
+    {
+      "nombre": "Amarillo manteca",
+      "hex": "#FEE498"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 106 del PDF (pág. 104 impresa, «Mágicos», filas Complementario dividido); hex muestreados de las muestras",
+  "datos": [
+    {
+      "titulo": "Grafito debajo del color",
+      "texto": "Una cebolla paso a paso: primero el valor en grafito, después las capas de color encima",
+      "libro": "Esbozar y dibujar",
+      "pagina": "54 del PDF (104-105 impresas, «Grafito con lápices de colores»)",
+      "fuente_corta": "Esbozar y dibujar, pág. 104",
+      "imagen": "esbozar-pag54.webp"
+    },
+    {
+      "titulo": "Pulido final",
+      "texto": "Pulir las capas apretando hasta lograr una superficie lisa y brillante",
+      "libro": "Esbozar y dibujar",
+      "pagina": "45 del PDF (86-87 impresas, «Pulido de lápices de colores»)",
+      "fuente_corta": "Esbozar y dibujar, pág. 86",
+      "imagen": "esbozar-pag45.webp"
+    },
+    {
+      "titulo": "Primer estado",
+      "texto": "Primeras capas pálidas de un bodegón con el blanco del papel reservado",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "89 del PDF (90 impresa, «Estado 1»)",
+      "fuente_corta": "Así se pinta con lápices de colores, pág. 90",
+      "imagen": "lapices-pag89.webp"
+    }
+  ],
+  "registro": "pictórico, lápices de colores por capas",
+  "moodboard": "moodboard.webp",
+  "generador": "ChatGPT en el navegador, con las 3 referencias adjuntas",
+  "layout": "v2"
+}
