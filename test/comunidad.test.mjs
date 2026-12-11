@@ -105,9 +105,7 @@ test('migración: todo el álbum pasa a la cuenta de Katherine, público, con la
   ]);
   assert.equal(importarAlbum(album, { hasta: Date.parse('2026-12-01T00:00:00Z') }).filter(x => x.url.endsWith('b.webp')).length, 0);
 });
-import { muralComoAlbum } from '../worker/src/logica.js';
-test('migración: el mural de la Instalación también se importa', () => {
-  const m = { items: [{ id: 'm1', fecha: '2026-11-05', url: 'https://1znug4fbryu4u5ym.public.blob.vercel-storage.com/instalacion/2026-11-05/m1.webp', creado: '2026-11-05T18:00:00Z' }, { id: 'bad', fecha: 'x' }] };
-  const r = importarAlbum(muralComoAlbum(m));
-  assert.deepEqual(r.map(x => [x.fecha, x.dia]), [['2026-11-05', '2026-11-05']]);
+test('el mural de la Instalación no cuenta: es anónimo y no se asocia a cuentas ni rachas', () => {
+  assert.ok(!urlImagenValida('https://1znug4fbryu4u5ym.public.blob.vercel-storage.com/instalacion/2026-11-05/m1.webp'));
+  assert.deepEqual(importarAlbum({ '2026-11-05': [{ id: 'm1', url: 'https://1znug4fbryu4u5ym.public.blob.vercel-storage.com/instalacion/2026-11-05/m1.webp' }] }), []);
 });

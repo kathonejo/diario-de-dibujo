@@ -2,7 +2,7 @@
 import { WORKER_URL, WORKER_LOCAL } from './config.js';
 import {
   NORMAS_VERSION, LOGROS, fechaLocal, calcularRacha, nuevoCodigo, normalizarCodigo, validarInvitacion, validarAlta,
-  calcularLogros, logrosNuevos, limpiarPinceles, armarRanking, tokenNuevo, limpiarNombre, TZ_DEFAULT, importarAlbum, muralComoAlbum,
+  calcularLogros, logrosNuevos, limpiarPinceles, armarRanking, tokenNuevo, limpiarNombre, TZ_DEFAULT, importarAlbum,
 } from '../../worker/src/logica.js';
 
 const SES = 'comunidad-sesion', ADM = 'comunidad-admin';
@@ -61,7 +61,7 @@ export const api = {
 };
 
 // ---------------- Modo demostración (mismas reglas que el Worker, datos en localStorage) ----------------
-// Por ahora la única usuaria es Katherine: el demo arranca solo con su cuenta «Kathonejo» y sus dibujos del álbum y del mural.
+// Por ahora la única usuaria es Katherine: el demo arranca solo con su cuenta «Kathonejo» y sus dibujos del álbum (el mural es anónimo y no cuenta).
 // Sin personas inventadas y sin invitaciones (el sistema de invitación está listo pero sin usar).
 const DEMO = 'comunidad-demo-v2';
 function db() {
@@ -72,8 +72,8 @@ function db() {
 async function importarDemo(d) {
   const u = d.usuarios.find(x => x.rol === 'duena');
   const leer = url => fetch(url).then(x => x.ok ? x.json() : {}).catch(() => ({}));
-  const [album, mural] = await Promise.all([leer('/api/trabajos'), leer('/api/instalacion?all=1')]);
-  const items = [...importarAlbum(album, { tz: u.tz }), ...importarAlbum(muralComoAlbum(mural), { tz: u.tz })];
+  const album = await leer('/api/trabajos'); // el mural de la Instalación queda afuera: es anónimo
+  const items = importarAlbum(album, { tz: u.tz });
   const ya = new Set(d.subidas.map(x => x.url)); let n = 0;
   for (const it of items) if (!ya.has(it.url)) { d.subidas.push({ id: tokenNuevo(9), usuario: u.id, pinceles: [], ...it }); n++; }
   d.importado = true;

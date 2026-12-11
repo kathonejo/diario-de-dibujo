@@ -2,7 +2,7 @@
 import {
   NORMAS_VERSION, LOGROS, fechaLocal, zonaValida, calcularRacha, nuevoCodigo, normalizarCodigo, formatoCodigo,
   validarInvitacion, validarAlta, limpiarNombre, calcularLogros, logrosNuevos, limpiarPinceles, armarRanking,
-  urlImagenValida, tokenNuevo, hashToken, igualSeguro, AVATARES, importarAlbum, muralComoAlbum, TZ_DEFAULT,
+  urlImagenValida, tokenNuevo, hashToken, igualSeguro, AVATARES, importarAlbum, TZ_DEFAULT,
 } from './logica.js';
 
 const MAX_SUBIDAS_DIA = 10;
@@ -203,10 +203,10 @@ async function manejar(req, env) {
       const b = await cuerpo(req);
       const hasta = b.hasta ? Date.parse(b.hasta) : Date.now();
       const leer = async url => { const r = await fetch(url, { headers: { accept: 'application/json' } }); if (!r.ok) throw new Err(502, 'No se pudo leer el álbum'); return r.json(); };
-      const [album, mural] = await Promise.all([leer(env.ALBUM_URL || `${env.SITIO}/api/trabajos`), leer(env.MURAL_URL || `${env.SITIO}/api/instalacion?all=1`)]);
+      const album = await leer(env.ALBUM_URL || `${env.SITIO}/api/trabajos`);
       const hostsDev = String(env.HOSTS_DEV || '').split(',').map(s => s.trim()).filter(Boolean);
       const op = { tz: u.tz, hostsExtra: hostsDev, hasta: Number.isFinite(hasta) ? hasta : Date.now() };
-      const items = [...importarAlbum(album, op), ...importarAlbum(muralComoAlbum(mural), op)];
+      const items = importarAlbum(album, op); // solo el álbum: el mural de la Instalación es colectivo y anónimo
       let nuevos = 0;
       for (let i = 0; i < items.length; i += 50) {
         const res = await DB.batch(items.slice(i, i + 50).map(s => DB.prepare('INSERT OR IGNORE INTO subidas (id, usuario, fecha, dia, url, pinceles, creado, oculta) VALUES (?, ?, ?, ?, ?, ?, ?, 0)').bind(idNuevo(), u.id, s.fecha, s.dia, s.url, '[]', s.creado)));

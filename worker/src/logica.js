@@ -123,10 +123,10 @@ export function armarRanking(usuarios = [], subidas = [], now = Date.now()) {
 }
 
 // ---------- imágenes ----------
-/** La imagen tiene que venir del Blob del Diario (álbum del día o mural de la Instalación) o de un host permitido en desarrollo. */
+/** La imagen tiene que venir del álbum del día del Blob del Diario (el mural de la Instalación es anónimo y nunca cuenta) o de un host permitido en desarrollo. */
 export function urlImagenValida(u, hostsExtra = []) {
   let x; try { x = new URL(String(u)); } catch { return false; }
-  if (!/^\/(trabajos|instalacion)\/\d{4}-\d{2}-\d{2}\/[\w-]{1,40}\.(jpe?g|png|webp)$/i.test(x.pathname) && !hostsExtra.includes(x.host)) return false;
+  if (!/^\/trabajos\/\d{4}-\d{2}-\d{2}\/[\w-]{1,40}\.(jpe?g|png|webp)$/i.test(x.pathname) && !hostsExtra.includes(x.host)) return false;
   if (hostsExtra.includes(x.host)) return x.protocol === 'http:' || x.protocol === 'https:';
   return x.protocol === 'https:' && /^[a-z0-9]+\.public\.blob\.vercel-storage\.com$/.test(x.host);
 }
@@ -168,10 +168,4 @@ export function importarAlbum(album = {}, { tz = TZ_DEFAULT, hostsExtra = [], ha
     }
   }
   return out.sort((a, b) => a.creado.localeCompare(b.creado));
-}
-/** El mural de la Instalación ({ items: [...] }) en el mismo formato que el álbum, para importarlo igual. */
-export function muralComoAlbum(m = {}) {
-  const out = {};
-  for (const it of Array.isArray(m?.items) ? m.items : []) if (okFecha(it?.fecha)) (out[it.fecha] ??= []).push(it);
-  return out;
 }
