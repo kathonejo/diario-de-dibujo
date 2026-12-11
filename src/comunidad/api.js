@@ -61,12 +61,23 @@ export const api = {
 };
 
 // ---------------- Modo demostración (mismas reglas que el Worker, datos en localStorage) ----------------
-const DEMO = 'comunidad-demo';
-export const DEMO_CODIGO = 'DEMOS-AMIGA';
+// Por ahora la única usuaria es Katherine: el demo arranca solo con su cuenta «Kathonejo» y sus dibujos del álbum y del mural.
+// Sin personas inventadas y sin invitaciones (el sistema de invitación está listo pero sin usar).
+const DEMO = 'comunidad-demo-v2';
 function db() {
   let d; try { d = JSON.parse(localStorage.getItem(DEMO) || 'null'); } catch {}
-  if (!d) d = { usuarios: [], sesiones: {}, links: {}, invitaciones: [{ codigo: DEMO_CODIGO, nota: 'demo', max_usos: 99, usos: 0, vence: null, revocada: 0, creado: new Date().toISOString() }], subidas: [], logros: [], eventos: [] };
+  if (!d) d = { usuarios: [{ id: 'kathonejo', nombre: 'Kathonejo', avatar: '#FFFFFF', tz: TZ_DEFAULT, creado: new Date().toISOString(), suspendido: 0, rol: 'duena' }], sesiones: {}, links: {}, invitaciones: [], subidas: [], logros: [], eventos: [], importado: false };
   return d;
+}
+async function importarDemo(d) {
+  const u = d.usuarios.find(x => x.rol === 'duena');
+  const leer = url => fetch(url).then(x => x.ok ? x.json() : {}).catch(() => ({}));
+  const [album, mural] = await Promise.all([leer('/api/trabajos'), leer('/api/instalacion?all=1')]);
+  const items = [...importarAlbum(album, { tz: u.tz }), ...importarAlbum(muralComoAlbum(mural), { tz: u.tz })];
+  const ya = new Set(d.subidas.map(x => x.url)); let n = 0;
+  for (const it of items) if (!ya.has(it.url)) { d.subidas.push({ id: tokenNuevo(9), usuario: u.id, pinceles: [], ...it }); n++; }
+  d.importado = true;
+  return { encontrados: items.length, importados: n };
 }
 const guardar = d => localStorage.setItem(DEMO, JSON.stringify(d));
 function demo(m, ruta, b = {}, token) {
@@ -88,6 +99,7 @@ function demo(m, ruta, b = {}, token) {
   };
   let r;
   return Promise.resolve().then(async () => {
+    if (!d.importado) { await importarDemo(d); guardar(d); }
     if ((r = ruta.match(/^\/invitaciones\/(.+)$/))) return { ...validarInvitacion(d.invitaciones.find(i => i.codigo === normalizarCodigo(decodeURIComponent(r[1])))), normas: NORMAS_VERSION };
     if (ruta === '/alta') {
       const { datos, error } = validarAlta(b); if (error) throw new ApiError(400, error);
@@ -119,12 +131,8 @@ function demo(m, ruta, b = {}, token) {
       if (ruta === '/admin/duena') { let u = d.usuarios.find(x => x.rol === 'duena'); if (!u) { u = { id: tokenNuevo(9), nombre: 'Kathonejo', avatar: '#FFFFFF', tz: TZ_DEFAULT, creado: now, suspendido: 0, rol: 'duena' }; d.usuarios.push(u); } const t = tokenNuevo(); d.links[t] = u.id; guardar(d); return { usuario: u, t }; }
       if (ruta === '/admin/importar') {
         const u = d.usuarios.find(x => x.rol === 'duena'); if (!u) throw new ApiError(409, 'Primero creá tu cuenta');
-        const leer = url => fetch(url).then(x => x.ok ? x.json() : {}).catch(() => ({}));
-        const [album, mural] = await Promise.all([leer('/api/trabajos'), leer('/api/instalacion?all=1')]);
-        const items = [...importarAlbum(album, { tz: u.tz }), ...importarAlbum(muralComoAlbum(mural), { tz: u.tz })]; const ya = new Set(d.subidas.map(x => x.url)); let n = 0;
-        for (const it of items) if (!ya.has(it.url)) { d.subidas.push({ id: tokenNuevo(9), usuario: u.id, pinceles: [], ...it }); n++; }
-        logrosDe(u); guardar(d);
-        return { encontrados: items.length, importados: n, ya_estaban: items.length - n, racha: calcularRacha(d.subidas.filter(x => x.usuario === u.id).map(x => x.fecha), fechaLocal(Date.now(), u.tz)) };
+        const r2 = await importarDemo(d); logrosDe(u); guardar(d);
+        return { ...r2, ya_estaban: r2.encontrados - r2.importados, racha: calcularRacha(d.subidas.filter(x => x.usuario === u.id).map(x => x.fecha), fechaLocal(Date.now(), u.tz)) };
       }
       if ((r = ruta.match(/^\/admin\/eventos\/(.+)$/))) { d.eventos = d.eventos.filter(e => e.id !== r[1]); guardar(d); return { ok: true }; }
     }

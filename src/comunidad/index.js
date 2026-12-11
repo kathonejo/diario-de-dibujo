@@ -1,6 +1,6 @@
 // Comunidad del Diario de dibujo: rutas /comunidad…, /normas y el registro de subidas para la racha.
 import './comunidad.css';
-import { api, sesion, admin, esDemo, ApiError, DEMO_CODIGO, tzNavegador } from './api.js';
+import { api, sesion, admin, esDemo, ApiError, tzNavegador } from './api.js';
 import { tc, tcErr, dias } from './textos.js';
 import { normas } from './normas.js';
 import { compartir, copiar } from './compartir.js';
@@ -151,7 +151,6 @@ function vistaUnirse(app, codigoUrl) {
   app.innerHTML = `${demoBanner()}<section class="c-unirse">
     <p class="eyebrow">${tc('nav')}</p><h1>${tc('unirse.h')}</h1><p>${tc('unirse.p')}</p>
     ${yaTiene ? `<p class="c-aviso">${tc('ya.tenes')} <a href="/comunidad/yo">${tc('mi.perfil')}</a></p>` : ''}
-    ${esDemo() ? `<p class="c-sub">Demo: <code>${DEMO_CODIGO}</code></p>` : ''}
     <form class="c-form card" novalidate>
       <label>${tc('unirse.codigo')}<input name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" value="${esc(c0)}" required></label>
       <p class="c-inv" aria-live="polite"></p>
