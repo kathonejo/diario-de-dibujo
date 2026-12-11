@@ -60,10 +60,21 @@ export function dockTimer(host) {
   host.insertBefore(el, tools || null);
 }
 
+/** Reloj integrado en la página (layout v2 del día): ocupa su lugar en el flujo y no se arrastra, así nunca tapa nada. */
+export function dockTimerEn(slot) {
+  const el = document.getElementById('timer');
+  if (!el || !slot) return;
+  if (!el.classList.contains('timer-dock') && !el.classList.contains('timer-slot')) home = { parent: el.parentNode, next: el.nextSibling };
+  el.classList.remove('movido', 'arrastrando', 'abierto');
+  el.classList.add('timer-slot');
+  el.style.left = ''; el.style.top = '';
+  slot.append(el);
+}
+
 export function undockTimer() {
   const el = document.getElementById('timer');
   if (!el) return;
-  el.classList.remove('timer-dock', 'movido', 'arrastrando', 'abierto');
+  el.classList.remove('timer-dock', 'timer-slot', 'movido', 'arrastrando', 'abierto');
   el.style.left = el.style.top = '';
   if (home?.parent) {
     home.parent.insertBefore(el, home.next);
@@ -152,7 +163,7 @@ export function initTimer(el) {
   const place = p => { el.classList.add('movido'); el.style.left = p.x * innerWidth + 'px'; el.style.top = p.y * innerHeight + 'px'; clamp(); };
   const saved = JSON.parse(localStorage.getItem(POS) || 'null'); if (saved) place(saved);
   let start = null, dragged = false;
-  const canDragFrom = t => !t.closest('button, .t-pre, input');
+  const canDragFrom = t => !el.classList.contains('timer-slot') && !t.closest('button, .t-pre, input');
   function onDown(e) {
     if (e.button != null && e.button !== 0) return;
     if (!canDragFrom(e.target)) return;

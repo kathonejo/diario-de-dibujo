@@ -659,3 +659,30 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
   .inst-tools{padding:.4rem .5rem;gap:.4rem .6rem}
   .inst-acts .btn{padding:.5rem .6rem;font-size:.62rem;min-height:0}
 }
+
+/* ── Layout v2 del día (prueba, solo escritorio): se activa con «layout»: «v2» en dia.json ──
+   Izquierda: fecha, «Querido diario…», botones y moodboard. Derecha: cita, misión, paleta y reloj.
+   Debajo sigue el resto de la página con el mismo contenido y orden de siempre. */
+@media(min-width:1000px){
+  body:has(.dia-v2) .top,body:has(.dia-v2) main,body:has(.dia-v2) .site-foot{max-width:1280px}
+  .dia-v2 .v2-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem clamp(2.5rem,4.5vw,5rem);align-items:start;margin-top:.4rem}
+  .dia-v2 .v2-izq,.dia-v2 .v2-der{min-width:0}
+  .dia-v2 .qd-hola{font-size:clamp(2.6rem,3.7vw,4.6rem);white-space:nowrap}
+  .dia-v2 .dia h1.qd-practica,.dia-v2 h1.qd-practica{font-size:clamp(1.9rem,3vw,2.7rem);max-width:none;overflow-wrap:anywhere}
+  .dia-v2 .acciones{margin:0 0 1.3rem}
+  .dia-v2 .mood.grande{width:100%;max-width:none}
+  .dia-v2 .mood.grande img{width:100%;max-height:none;height:auto}
+  .dia-v2 .v2-der{display:flex;flex-direction:column;gap:1.6rem;padding-top:.2rem}
+  .dia-v2 .v2-der .frase{margin:0}
+  .dia-v2 .v2-der .mision{margin:0}
+  .dia-v2 .v2-der .paleta-sec{margin:0}
+  .dia-v2 .v2-der .paleta{flex-wrap:nowrap;gap:.5rem}
+  .dia-v2 .v2-der .sw{flex:1 1 0;width:auto;min-width:0}
+  .dia-v2 .v2-reloj{display:flex;justify-content:flex-start;min-height:0}
+  .dia-v2 .v2-reloj:empty{display:none}
+  /* el reloj queda en la columna, dentro del flujo: no flota ni se arrastra */
+  #timer.timer.timer-slot{position:relative;inset:auto;right:auto;bottom:auto;left:auto;top:auto;cursor:default;margin:0}
+  /* ritmo de dos columnas más abajo: los datos en tarjetas verticales */
+  .dia-v2 .datos{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+  .dia-v2 .dato{grid-template-columns:1fr}
+}

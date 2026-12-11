@@ -1,5 +1,5 @@
 import './style.css';
-import { initTimer } from './timer.js';
+import { initTimer, dockTimerEn, undockTimer } from './timer.js';
 import { openFocus, focusAbierto } from './focus.js';
 import { abrirEstudio } from './estudio.js';
 import { getTrabajos, dialogoSubir, borrar, puedeModerar } from './trabajos.js';
@@ -136,6 +136,7 @@ async function diario() {
 }
 const figTrabajo = (tr, alt, mod, i = 0) => `<figure class="card trabajo"><img loading="lazy" src="${esc(tr.url)}" alt="${alt}" data-zoom="album" data-i="${i}">${tr.nota ? `<figcaption>${esc(tr.nota)}</figcaption>` : ''}${autoriaHTML(tr, t('por'))}${mod ? `<button class="borrar" data-borrar="${esc(tr.id)}" title="${t('borrar')}">✕</button>` : ''}</figure>`;
 const GRUPOS = {};
+const mqV2 = matchMedia('(min-width: 1000px)');
 async function dia(f) {
   const [d, dias, tr] = await Promise.all([getDia(f), getIndex(), getTrabajos()]); TR = tr;
   if (!d) { app.innerHTML = `<section class="vacio"><h1>${t('dia.no.h')}</h1><p>${t('dia.no.p', { f: esc(f) })}</p><a class="btn" href="/">${t('volver.inicio')}</a></section>`; return; }
@@ -154,12 +155,19 @@ async function dia(f) {
   });
   const album = TR[f] || [], mod = puedeModerar();
   document.title = `${d.tema} · ${t('site')}`;
-  app.innerHTML = `<article class="dia">
-    ${encabezadoDiaHTML(d, largo(f), f)}${genBadge(d)}
-    <div class="acciones"><button class="btn" id="focus-btn">${t('focus')}</button><button class="btn sec" id="dibujar-btn">${t('es.abrir')}</button><button class="btn sec" id="subir-btn">${t('subir')}</button></div>
-    <figure class="mood grande"><img src="${img(f, d.moodboard)}" alt="${t('moodboard.alt', { tema: esc(d.tema) })}" data-zoom="dia" data-i="0"><figcaption>${t('foto1')}</figcaption></figure>
-    ${normPaleta(d.paleta).length ? `<section class="paleta-sec"><h3>${t('paleta')}</h3>${paletaHTML(d.paleta)}<p class="hint">${t('paleta.hint')}</p></section>` : ''}
-    <div class="dos">${frase(d)}<div class="mision card"><h3>${t('mision')}</h3><p>${esc(d.mision)}</p></div></div>
+  // Layout v2 (prueba): dos columnas en escritorio, solo si el día lo pide con «layout»: «v2». En celular y tablet queda igual que siempre.
+  const v2 = d.layout === 'v2' && mqV2.matches;
+  if (document.querySelector('#timer.timer-slot')) undockTimer();
+  const cabeza = `${encabezadoDiaHTML(d, largo(f), f)}${genBadge(d)}`;
+  const acciones = `<div class="acciones"><button class="btn" id="focus-btn">${t('focus')}</button><button class="btn sec" id="dibujar-btn">${t('es.abrir')}</button><button class="btn sec" id="subir-btn">${t('subir')}</button></div>`;
+  const moodHTML = `<figure class="mood grande"><img src="${img(f, d.moodboard)}" alt="${t('moodboard.alt', { tema: esc(d.tema) })}" data-zoom="dia" data-i="0"><figcaption>${t('foto1')}</figcaption></figure>`;
+  const paletaSec = `${normPaleta(d.paleta).length ? `<section class="paleta-sec"><h3>${t('paleta')}</h3>${paletaHTML(d.paleta)}<p class="hint">${t('paleta.hint')}</p></section>` : ''}`;
+  const misionCard = `<div class="mision card"><h3>${t('mision')}</h3><p>${esc(d.mision)}</p></div>`;
+  const arriba = v2
+    ? `<div class="v2-top"><div class="v2-izq">${cabeza}${acciones}${moodHTML}</div><div class="v2-der">${frase(d)}${misionCard}${paletaSec}<div class="v2-reloj" id="v2-reloj"></div></div></div>`
+    : `${cabeza}${acciones}${moodHTML}${paletaSec}<div class="dos">${frase(d)}${misionCard}</div>`;
+  app.innerHTML = `<article class="dia${v2 ? ' dia-v2' : ''}">
+    ${arriba}
     ${d.datos?.length ? `<h2>${t('datos')}</h2><div class="datos">${(k => d.datos.map(x => `<div class="dato card">
       ${x.imagen ? `<button type="button" class="thumb" data-zoom="dia" data-i="${++k.n}" aria-label="${t('ampliar')}" title="${t('ampliar')}"><img loading="lazy" src="${img(f, x.imagen)}" alt="${t('ref.alt', { libro: esc(x.libro), p: esc(x.pagina) })}"><span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span></button>` : ''}
       <div>${x.titulo ? `<h3 class="dato-tit">${esc(x.titulo)}</h3>` : ''}<p>${esc(x.texto)}</p><p class="credito">${fuenteCorta(x) ? esc(fuenteCorta(x)) : `${esc(x.libro)}${x.pagina ? t('credito.pag', { p: esc(x.pagina) }) : ''}`}</p></div></div>`).join(''))({ n: 0 })}</div>` : ''}
@@ -168,9 +176,11 @@ async function dia(f) {
     <nav class="pn">${prev ? `<a href="/dia/${prev.fecha}">← ${esc(temaIndice(prev))}</a>` : '<span></span>'}${next ? `<a href="/dia/${next.fecha}">${esc(temaIndice(next))} →</a>` : '<span></span>'}</nav>
   </article>
   ${pie()}`;
+  if (v2) dockTimerEn(document.getElementById('v2-reloj'));
 }
 async function route({ scroll = true } = {}) {
   const p = location.pathname, m = p.match(/^\/dia\/(\d{4}-\d{2}-\d{2})\/?$/);
+  if (document.querySelector('#timer.timer-slot')) undockTimer();
   if (!p.startsWith('/instalacion')) leaveInstalacion();
   if (!localStorage.getItem('timer') || !JSON.parse(localStorage.getItem('timer')).running) document.title = t('site');
   if (p.startsWith('/instalacion')) await instalacion(app);
@@ -198,5 +208,7 @@ document.addEventListener('click', e => {
 addEventListener('popstate', () => { if (focusAbierto()) return; route(); });
 // Al cambiar de idioma se vuelve a dibujar la página actual sin saltar arriba.
 document.addEventListener('langchange', () => route({ scroll: false }));
+// Al cruzar el ancho de escritorio, la página del día se vuelve a armar con el layout que le toca.
+mqV2.addEventListener?.('change', () => { if (/^\/dia\//.test(location.pathname)) route({ scroll: false }); });
 initTimer(document.getElementById('timer'));
 route();
