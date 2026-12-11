@@ -86,7 +86,7 @@ async function vistaRanking(app) {
     const { ranking } = await api.ranking();
     box.innerHTML = ranking.length ? `<ol class="c-rk">${ranking.map((r, i) => `<li${s?.usuario?.id === r.id ? ' class="yo"' : ''}>
       <span class="c-pos">${i + 1}</span>
-      <a class="c-quien" href="/comunidad/u/${esc(r.id)}">${avatarHTML(r)}<span class="c-nom"><strong>${esc(r.nombre)}</strong><small class="c-mm">${tc('col.mejor')}: ${dias(r.mejor)}</small></span></a>
+      <a class="c-quien" href="/comunidad/u/${esc(r.id)}">${avatarHTML(r)}<span class="c-nom"><strong>${esc(r.nombre)}${r.duena ? ` <span class="c-duena" title="${tc('duena')}">✦</span>` : ''}</strong><small class="c-mm">${tc('col.mejor')}: ${dias(r.mejor)}</small></span></a>
       <span class="c-n"><b>${dias(r.actual)}</b><small>${tc('col.racha')}</small></span>
       <span class="c-n c-mejor"><b>${dias(r.mejor)}</b><small>${tc('col.mejor')}</small></span>
       ${r.ultima ? `<img class="c-thumb" loading="lazy" src="${esc(r.ultima.url)}" alt="${tc('col.ultimo')}">` : '<span class="c-thumb vacio"></span>'}
@@ -112,7 +112,7 @@ async function vistaYo(app) {
     app.innerHTML = `${demoBanner()}<section class="c-head"><h1>${tc('mi.perfil')}</h1><p>${esc(e.status === 403 ? tc('suspendida') : errTxt(e))}</p></section>${pie()}`; return;
   }
   app.innerHTML = `${demoBanner()}<section class="c-perfil">
-    <div class="c-id">${avatarHTML(p.usuario, 'grande')}<div><p class="eyebrow">${tc('mi.perfil')}</p><h1>${esc(p.usuario.nombre)}</h1></div></div>
+    <div class="c-id">${avatarHTML(p.usuario, 'grande')}<div><p class="eyebrow">${tc('mi.perfil')}${p.usuario.duena ? ' · ' + tc('duena') : ''}</p><h1>${esc(p.usuario.nombre)}</h1></div></div>
     ${rachaHTML(p)}
     <p class="c-sub">${tc('racha.como')}</p>
     <div class="c-acc"><a class="btn" href="/">${tc('ir.hoy')}</a><a class="btn sec" href="/comunidad">${tc('ranking')}</a></div>
@@ -139,7 +139,7 @@ async function vistaPerfil(app, id) {
   app.innerHTML = `<p class="c-sub">${tc('cargando')}</p>`;
   try {
     const p = await api.perfil(id);
-    app.innerHTML = `${demoBanner()}<section class="c-perfil"><div class="c-id">${avatarHTML(p.usuario, 'grande')}<div><p class="eyebrow">${tc('nav')}</p><h1>${esc(p.usuario.nombre)}</h1></div></div>${rachaHTML(p)}</section>
+    app.innerHTML = `${demoBanner()}<section class="c-perfil"><div class="c-id">${avatarHTML(p.usuario, 'grande')}<div><p class="eyebrow">${p.usuario.duena ? tc('duena') : tc('nav')}</p><h1>${esc(p.usuario.nombre)}</h1></div></div>${rachaHTML(p)}</section>
       ${albumHTML(p)}<section><h2>${tc('sus.dibujos')}</h2>${dibujosHTML(p.subidas, false)}</section>${pie()}`;
     engancharCompartir(app, p.subidas, false);
   } catch (e) { app.innerHTML = `<section class="c-head"><h1>${tc('nav')}</h1><p>${esc(errTxt(e))}</p></section>${pie()}`; }
@@ -217,12 +217,14 @@ async function vistaAdmin(app) {
   const linkInv = c => `${location.origin}/comunidad/unirse/${c}`;
   const estadoInv = i => i.ok ? tc('admin.inv.ok') : tc(`inv.${i.motivo}`);
   app.innerHTML = `${demoBanner()}<section class="c-head izq"><p class="eyebrow">${tc('nav')}</p><h1>${tc('admin.h')}</h1><p>${tc('admin.p')}</p><button type="button" class="btn sec" id="c-asalir">${tc('admin.salir')}</button></section>
+  <section class="c-adm"><h2>${tc('admin.cuenta')}</h2><div class="card c-cuenta"><p>${tc('admin.cuenta.p')}</p>
+    <div class="c-acc"><button type="button" class="btn" id="c-duena">${d.usuarios.find(u => u.rol === 'duena') ? tc('admin.cuenta.entrar') : tc('admin.cuenta.crear')}</button>${d.usuarios.find(u => u.rol === 'duena') ? `<button type="button" class="btn sec" id="c-importar">${tc('admin.importar')}</button>` : ''}</div><p class="c-estado" id="c-cuenta-est" aria-live="polite"></p></div></section>
   <section class="c-adm"><h2>${tc('admin.inv')}</h2>
     <form class="c-fila card" id="c-finv"><label>${tc('admin.inv.nota')}<input name="nota" maxlength="40"></label><label>${tc('admin.inv.usos')}<input name="max_usos" type="number" min="1" max="100" value="1"></label><label>${tc('admin.inv.dias')}<input name="dias" type="number" min="0" max="365" value="14"></label><button class="btn">${tc('admin.inv.crear')}</button></form>
     ${d.invitaciones.length ? `<div class="c-tabla"><table><thead><tr><th>Código</th><th>${tc('admin.inv.nota')}</th><th>${tc('admin.inv.usos')}</th><th>${tc('admin.inv.estado')}</th><th></th></tr></thead><tbody>${d.invitaciones.map(i => `<tr class="${i.ok ? '' : 'apagada'}"><td><code>${esc(i.codigo)}</code></td><td>${esc(i.nota)}</td><td>${i.usos}/${i.max_usos}</td><td>${esc(estadoInv(i))}</td><td class="c-bt"><button type="button" class="btn sec" data-copiar="${esc(linkInv(i.codigo))}">${tc('link.copiar')}</button><button type="button" class="btn sec" data-revocar="${esc(i.codigo)}" data-v="${i.revocada ? 0 : 1}">${i.revocada ? tc('admin.inv.activar') : tc('admin.inv.revocar')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p class="c-sub">${tc('admin.vacio')}</p>`}
   </section>
   <section class="c-adm"><h2>${tc('admin.usuarios')}</h2>
-    ${d.usuarios.length ? `<ul class="c-gente">${d.usuarios.map(u => `<li class="${u.suspendido ? 'apagada' : ''}">${avatarHTML(u)}<span><strong>${esc(u.nombre)}</strong><small>${tc('admin.subidas.n', { n: u.subidas })} · ${esc(fechaCorta(u.creado))}${u.suspendido ? ' · ' + tc('admin.suspendida') : ''}</small></span><button type="button" class="btn sec" data-suspender="${esc(u.id)}" data-v="${u.suspendido ? 0 : 1}">${u.suspendido ? tc('admin.reactivar') : tc('admin.suspender')}</button></li>`).join('')}</ul>` : `<p class="c-sub">${tc('admin.vacio')}</p>`}
+    ${d.usuarios.length ? `<ul class="c-gente">${d.usuarios.map(u => `<li class="${u.suspendido ? 'apagada' : ''}">${avatarHTML(u)}<span><strong>${esc(u.nombre)}${u.rol === 'duena' ? ' ✦' : ''}</strong><small>${tc('admin.subidas.n', { n: u.subidas })} · ${esc(fechaCorta(u.creado))}${u.suspendido ? ' · ' + tc('admin.suspendida') : ''}</small></span>${u.rol === 'duena' ? '' : `<button type="button" class="btn sec" data-suspender="${esc(u.id)}" data-v="${u.suspendido ? 0 : 1}">${u.suspendido ? tc('admin.reactivar') : tc('admin.suspender')}</button>`}</li>`).join('')}</ul>` : `<p class="c-sub">${tc('admin.vacio')}</p>`}
   </section>
   <section class="c-adm"><h2>${tc('admin.dibujos')}</h2>
     ${d.subidas.length ? `<ul class="c-dibujos adm">${d.subidas.map((s, i) => `<li class="${s.oculta ? 'oculta' : ''}"${i >= 30 ? ' hidden' : ''}><img loading="lazy" src="${esc(s.url)}" alt=""><span>${esc(s.autor)} · ${esc(fechaCorta(s.fecha))}</span><button type="button" class="btn sec" data-ocultar="${esc(s.id)}" data-v="${s.oculta ? 0 : 1}">${s.oculta ? tc('admin.mostrar') : tc('admin.ocultar')}</button></li>`).join('')}</ul>${d.subidas.length > 30 ? `<button type="button" class="btn sec" id="c-mas">${tc('admin.ver.todos', { n: d.subidas.length })}</button>` : ''}` : `<p class="c-sub">${tc('admin.vacio')}</p>`}
@@ -235,6 +237,17 @@ async function vistaAdmin(app) {
   const hacer = fn => async ev => { ev.preventDefault?.(); try { await fn(ev); recargar(); } catch (e) { alert(errTxt(e)); } };
   const mas = app.querySelector('#c-mas');
   if (mas) mas.onclick = () => { app.querySelectorAll('.c-dibujos.adm li[hidden]').forEach(li => { li.hidden = false; }); mas.remove(); };
+  const est = app.querySelector('#c-cuenta-est');
+  app.querySelector('#c-duena').onclick = async () => {
+    try { const r = await api.admin.duena(); const e = await api.entrar(r.t); sesion.set({ token: e.token, usuario: e.usuario }); await recargar(); app.querySelector('#c-cuenta-est').textContent = tc('admin.cuenta.ok', { nombre: e.usuario.nombre }); }
+    catch (e) { est.textContent = errTxt(e); }
+  };
+  const imp = app.querySelector('#c-importar');
+  if (imp) imp.onclick = async () => {
+    imp.disabled = true; est.textContent = tc('cargando');
+    try { const r = await api.admin.importar(); await recargar(); app.querySelector('#c-cuenta-est').textContent = tc('admin.importar.ok', { importados: r.importados, ya: r.ya_estaban, racha: dias(r.racha.actual), mejor: dias(r.racha.mejor) }); }
+    catch (e) { est.textContent = errTxt(e); imp.disabled = false; }
+  };
   app.querySelector('#c-asalir').onclick = () => { admin.borrar(); recargar(); };
   app.querySelector('#c-finv').onsubmit = hacer(ev => { const f = ev.target; return api.admin.invitar({ nota: f.nota.value, max_usos: +f.max_usos.value, dias: +f.dias.value }); });
   app.querySelector('#c-fev').onsubmit = hacer(ev => { const f = ev.target; return api.admin.evento({ nombre: f.nombre.value, fecha: f.fecha.value }); });

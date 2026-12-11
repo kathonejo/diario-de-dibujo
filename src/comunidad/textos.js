@@ -69,7 +69,7 @@ const S = {
     'admin.dibujos': 'Dibujos', 'admin.ocultar': 'Ocultar', 'admin.mostrar': 'Mostrar',
     'admin.eventos': 'Eventos especiales', 'admin.eventos.p': 'Un sticker que solo se gana subiendo un dibujo ese día.',
     'admin.evento.nombre': 'Nombre', 'admin.evento.fecha': 'Fecha', 'admin.evento.crear': 'Agregar evento', 'admin.borrar': 'Borrar',
-    'admin.vacio': 'Nada por acá todavía.', 'admin.ver.todos': 'Ver los {n} dibujos', 'admin.subidas.n': '{n} dibujos',
+    'admin.vacio': 'Nada por acá todavía.', 'admin.cuenta': 'Tu cuenta', 'admin.cuenta.p': 'Todos los dibujos que ya están en el álbum y en el mural de la Instalación son tuyos: pasan a tu cuenta «Kathonejo» y siguen siendo públicos, como hoy. Tu racha se calcula con sus fechas.', 'admin.cuenta.crear': 'Crear mi cuenta y entrar acá', 'admin.cuenta.entrar': 'Entrar con mi cuenta en este navegador', 'admin.cuenta.ok': 'Ya entraste como {nombre}.', 'admin.importar': 'Pasar los dibujos del álbum a mi cuenta', 'admin.importar.ok': 'Listo: {importados} dibujos pasaron a tu cuenta ({ya} ya estaban). Tu racha: {racha}, mejor racha: {mejor}.', 'duena': 'Autora del Diario', 'admin.ver.todos': 'Ver los {n} dibujos', 'admin.subidas.n': '{n} dibujos',
     // normas
     'normas.nav': 'Normas de uso',
     'normas.h': 'Normas de uso',
@@ -125,7 +125,7 @@ const S = {
     'admin.dibujos': 'Drawings', 'admin.ocultar': 'Hide', 'admin.mostrar': 'Show',
     'admin.eventos': 'Special events', 'admin.eventos.p': 'A sticker that can only be earned by uploading a drawing that day.',
     'admin.evento.nombre': 'Name', 'admin.evento.fecha': 'Date', 'admin.evento.crear': 'Add event', 'admin.borrar': 'Delete',
-    'admin.vacio': 'Nothing here yet.', 'admin.ver.todos': 'See all {n} drawings', 'admin.subidas.n': '{n} drawings',
+    'admin.vacio': 'Nothing here yet.', 'admin.cuenta': 'Your account', 'admin.cuenta.p': 'Every drawing already in the album and the Installation mural is yours: they move to your «Kathonejo» account and stay public, as today. Your streak is calculated from their dates.', 'admin.cuenta.crear': 'Create my account and sign in here', 'admin.cuenta.entrar': 'Sign in with my account in this browser', 'admin.cuenta.ok': 'You are signed in as {nombre}.', 'admin.importar': 'Move the album drawings to my account', 'admin.importar.ok': 'Done: {importados} drawings moved to your account ({ya} were already there). Your streak: {racha}, best streak: {mejor}.', 'duena': 'Author of the Diary', 'admin.ver.todos': 'See all {n} drawings', 'admin.subidas.n': '{n} drawings',
     'normas.nav': 'Community rules', 'normas.h': 'Community rules', 'normas.borrador': 'DRAFT · pending Katherine’s review',
   },
   pt: {
@@ -178,7 +178,7 @@ const S = {
     'admin.dibujos': 'Desenhos', 'admin.ocultar': 'Ocultar', 'admin.mostrar': 'Mostrar',
     'admin.eventos': 'Eventos especiais', 'admin.eventos.p': 'Uma figurinha que só se ganha enviando um desenho nesse dia.',
     'admin.evento.nombre': 'Nome', 'admin.evento.fecha': 'Data', 'admin.evento.crear': 'Adicionar evento', 'admin.borrar': 'Apagar',
-    'admin.vacio': 'Nada por aqui ainda.', 'admin.ver.todos': 'Ver os {n} desenhos', 'admin.subidas.n': '{n} desenhos',
+    'admin.vacio': 'Nada por aqui ainda.', 'admin.cuenta': 'Sua conta', 'admin.cuenta.p': 'Todos os desenhos que já estão no álbum e no mural da Instalação são seus: passam para a sua conta «Kathonejo» e continuam públicos, como hoje. Sua sequência é calculada com as datas deles.', 'admin.cuenta.crear': 'Criar minha conta e entrar aqui', 'admin.cuenta.entrar': 'Entrar com minha conta neste navegador', 'admin.cuenta.ok': 'Você entrou como {nombre}.', 'admin.importar': 'Passar os desenhos do álbum para minha conta', 'admin.importar.ok': 'Pronto: {importados} desenhos passaram para sua conta ({ya} já estavam). Sua sequência: {racha}, melhor sequência: {mejor}.', 'duena': 'Autora do Diário', 'admin.ver.todos': 'Ver os {n} desenhos', 'admin.subidas.n': '{n} desenhos',
     'normas.nav': 'Regras de uso', 'normas.h': 'Regras de uso', 'normas.borrador': 'RASCUNHO · pendente de revisão da Katherine',
   },
 };
@@ -195,6 +195,8 @@ const ERR = {
   'Invitación agotada': { en: 'This invitation has already been used', pt: 'Este convite já foi usado' },
   'Imagen no válida': { en: 'Invalid image', pt: 'Imagem inválida' },
   'Hoy ya subiste muchos dibujos. Volvé mañana.': { en: 'You uploaded a lot of drawings today. Come back tomorrow.', pt: 'Hoje você já enviou muitos desenhos. Volte amanhã.' },
+  'Primero creá tu cuenta': { en: 'Create your account first', pt: 'Crie sua conta primeiro' },
+  'No se pudo leer el álbum': { en: 'Could not read the album', pt: 'Não foi possível ler o álbum' },
   'Clave de admin incorrecta': { en: 'Wrong admin key', pt: 'Chave de admin incorreta' },
 };
 

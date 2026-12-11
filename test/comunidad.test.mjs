@@ -86,3 +86,28 @@ test('tokens: hash estable y comparación segura', async () => {
   assert.equal(await hashToken('x'), await hashToken('x'));
   assert.ok(igualSeguro('abc', 'abc')); assert.ok(!igualSeguro('abc', 'abd')); assert.ok(!igualSeguro('', ''));
 });
+
+import { importarAlbum } from '../worker/src/logica.js';
+test('migración: todo el álbum pasa a la cuenta de Katherine, público, con la fecha local de subida', () => {
+  const B = 'https://1znug4fbryu4u5ym.public.blob.vercel-storage.com/trabajos';
+  const album = {
+    '2026-11-19': [{ id: 'a', fecha: '2026-11-19', url: `${B}/2026-11-19/a.webp`, creado: '2026-11-22T16:22:58.989Z', autor: 'nubes al paso', publica: true }],
+    '2026-12-10': [
+      { id: 'b', fecha: '2026-12-10', url: `${B}/2026-12-10/b.webp`, creado: '2026-12-11T01:30:00.000Z' }, // 22:30 del 10 en Buenos Aires
+      { id: 'b2', fecha: '2026-12-10', url: `${B}/2026-12-10/b.webp`, creado: '2026-12-11T01:31:00.000Z' }, // repetida
+      { id: 'x', fecha: '2026-12-10', url: 'https://evil.example/x.png', creado: '2026-12-10T10:00:00Z' },
+      { id: 'c', fecha: '2026-12-09', url: `${B}/2026-12-09/c.webp` },
+    ],
+  };
+  const r = importarAlbum(album);
+  assert.deepEqual(r.map(x => [x.url.split('/').pop(), x.fecha, x.dia, x.oculta]), [
+    ['a.webp', '2026-11-22', '2026-11-19', 0], ['c.webp', '2026-12-10', '2026-12-09', 0], ['b.webp', '2026-12-10', '2026-12-10', 0],
+  ]);
+  assert.equal(importarAlbum(album, { hasta: Date.parse('2026-12-01T00:00:00Z') }).filter(x => x.url.endsWith('b.webp')).length, 0);
+});
+import { muralComoAlbum } from '../worker/src/logica.js';
+test('migración: el mural de la Instalación también se importa', () => {
+  const m = { items: [{ id: 'm1', fecha: '2026-11-05', url: 'https://1znug4fbryu4u5ym.public.blob.vercel-storage.com/instalacion/2026-11-05/m1.webp', creado: '2026-11-05T18:00:00Z' }, { id: 'bad', fecha: 'x' }] };
+  const r = importarAlbum(muralComoAlbum(m));
+  assert.deepEqual(r.map(x => [x.fecha, x.dia]), [['2026-11-05', '2026-11-05']]);
+});

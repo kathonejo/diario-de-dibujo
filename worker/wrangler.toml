@@ -8,6 +8,10 @@ ORIGENES = "https://diario-de-dibujo.vercel.app,http://localhost:5173,http://loc
 ORIGEN_PREVIEW = "^https://diario-de-dibujo-[a-z0-9-]+\\.vercel\\.app$"
 SITIO = "https://diario-de-dibujo.vercel.app"
 HOSTS_DEV = ""
+# De dónde se importa el álbum existente (en local se puede apuntar a un JSON de prueba).
+ALBUM_URL = "https://diario-de-dibujo.vercel.app/api/trabajos"
+MURAL_URL = "https://diario-de-dibujo.vercel.app/api/instalacion?all=1"
+NOMBRE_DUENA = "Kathonejo"
 
 [[d1_databases]]
 binding = "DB"

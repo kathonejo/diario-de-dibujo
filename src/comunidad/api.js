@@ -2,7 +2,7 @@
 import { WORKER_URL, WORKER_LOCAL } from './config.js';
 import {
   NORMAS_VERSION, LOGROS, fechaLocal, calcularRacha, nuevoCodigo, normalizarCodigo, validarInvitacion, validarAlta,
-  calcularLogros, logrosNuevos, limpiarPinceles, armarRanking, tokenNuevo, limpiarNombre, TZ_DEFAULT,
+  calcularLogros, logrosNuevos, limpiarPinceles, armarRanking, tokenNuevo, limpiarNombre, TZ_DEFAULT, importarAlbum, muralComoAlbum,
 } from '../../worker/src/logica.js';
 
 const SES = 'comunidad-sesion', ADM = 'comunidad-admin';
@@ -55,6 +55,8 @@ export const api = {
     suspender: (id, suspendido = true) => pedir('POST', `/admin/usuarios/${id}/suspender`, { body: { suspendido }, token: admin.get() }),
     evento: d => pedir('POST', '/admin/eventos', { body: d, token: admin.get() }),
     borrarEvento: id => pedir('DELETE', `/admin/eventos/${id}`, { token: admin.get() }),
+    duena: () => pedir('POST', '/admin/duena', { body: {}, token: admin.get() }),
+    importar: () => pedir('POST', '/admin/importar', { body: {}, token: admin.get() }),
   },
 };
 
@@ -85,7 +87,7 @@ function demo(m, ruta, b = {}, token) {
     return { usuario: { id: u.id, nombre: u.nombre, avatar: u.avatar, tz: u.tz }, racha: calcularRacha(subs.map(s => s.fecha), fechaLocal(Date.now(), u.tz)), logros: ganados, catalogo: LOGROS, eventos: d.eventos, subidas: subs.filter(s => propio || !s.oculta) };
   };
   let r;
-  return Promise.resolve().then(() => {
+  return Promise.resolve().then(async () => {
     if ((r = ruta.match(/^\/invitaciones\/(.+)$/))) return { ...validarInvitacion(d.invitaciones.find(i => i.codigo === normalizarCodigo(decodeURIComponent(r[1])))), normas: NORMAS_VERSION };
     if (ruta === '/alta') {
       const { datos, error } = validarAlta(b); if (error) throw new ApiError(400, error);
@@ -114,6 +116,16 @@ function demo(m, ruta, b = {}, token) {
       if ((r = ruta.match(/^\/admin\/subidas\/(.+)\/ocultar$/))) { const s = d.subidas.find(x => x.id === r[1]); if (s) s.oculta = b.oculta === false ? 0 : 1; guardar(d); return { ok: true }; }
       if ((r = ruta.match(/^\/admin\/usuarios\/(.+)\/suspender$/))) { const u = d.usuarios.find(x => x.id === r[1]); if (u) u.suspendido = b.suspendido === false ? 0 : 1; guardar(d); return { ok: true }; }
       if (ruta === '/admin/eventos' && m === 'POST') { const e = { id: `${limpiarNombre(b.nombre).toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${b.fecha}`, nombre: limpiarNombre(b.nombre), fecha: b.fecha }; d.eventos.push(e); guardar(d); return e; }
+      if (ruta === '/admin/duena') { let u = d.usuarios.find(x => x.rol === 'duena'); if (!u) { u = { id: tokenNuevo(9), nombre: 'Kathonejo', avatar: '#FFFFFF', tz: TZ_DEFAULT, creado: now, suspendido: 0, rol: 'duena' }; d.usuarios.push(u); } const t = tokenNuevo(); d.links[t] = u.id; guardar(d); return { usuario: u, t }; }
+      if (ruta === '/admin/importar') {
+        const u = d.usuarios.find(x => x.rol === 'duena'); if (!u) throw new ApiError(409, 'Primero creá tu cuenta');
+        const leer = url => fetch(url).then(x => x.ok ? x.json() : {}).catch(() => ({}));
+        const [album, mural] = await Promise.all([leer('/api/trabajos'), leer('/api/instalacion?all=1')]);
+        const items = [...importarAlbum(album, { tz: u.tz }), ...importarAlbum(muralComoAlbum(mural), { tz: u.tz })]; const ya = new Set(d.subidas.map(x => x.url)); let n = 0;
+        for (const it of items) if (!ya.has(it.url)) { d.subidas.push({ id: tokenNuevo(9), usuario: u.id, pinceles: [], ...it }); n++; }
+        logrosDe(u); guardar(d);
+        return { encontrados: items.length, importados: n, ya_estaban: items.length - n, racha: calcularRacha(d.subidas.filter(x => x.usuario === u.id).map(x => x.fecha), fechaLocal(Date.now(), u.tz)) };
+      }
       if ((r = ruta.match(/^\/admin\/eventos\/(.+)$/))) { d.eventos = d.eventos.filter(e => e.id !== r[1]); guardar(d); return { ok: true }; }
     }
     throw new ApiError(404, 'No existe');

@@ -118,15 +118,15 @@ export function armarRanking(usuarios = [], subidas = [], now = Date.now()) {
     const sus = por.get(u.id);
     const r = calcularRacha(sus.map(s => s.fecha), fechaLocal(now, u.tz));
     const visibles = sus.filter(s => !s.oculta).sort((a, b) => String(b.creado).localeCompare(String(a.creado)));
-    return { id: u.id, nombre: u.nombre, avatar: u.avatar, actual: r.actual, mejor: r.mejor, dias: r.dias, ultima: visibles[0] ? { url: visibles[0].url, fecha: visibles[0].fecha } : null };
+    return { id: u.id, nombre: u.nombre, avatar: u.avatar, ...(u.rol === 'duena' ? { duena: true } : {}), actual: r.actual, mejor: r.mejor, dias: r.dias, ultima: visibles[0] ? { url: visibles[0].url, fecha: visibles[0].fecha } : null };
   }).sort((a, b) => b.actual - a.actual || b.mejor - a.mejor || b.dias - a.dias || a.nombre.localeCompare(b.nombre));
 }
 
 // ---------- imágenes ----------
-/** La imagen tiene que venir del Blob del Diario (la misma subida del álbum) o de un host permitido en desarrollo. */
+/** La imagen tiene que venir del Blob del Diario (álbum del día o mural de la Instalación) o de un host permitido en desarrollo. */
 export function urlImagenValida(u, hostsExtra = []) {
   let x; try { x = new URL(String(u)); } catch { return false; }
-  if (!/^\/trabajos\/\d{4}-\d{2}-\d{2}\/[\w-]{1,40}\.(jpe?g|png|webp)$/i.test(x.pathname) && !hostsExtra.includes(x.host)) return false;
+  if (!/^\/(trabajos|instalacion)\/\d{4}-\d{2}-\d{2}\/[\w-]{1,40}\.(jpe?g|png|webp)$/i.test(x.pathname) && !hostsExtra.includes(x.host)) return false;
   if (hostsExtra.includes(x.host)) return x.protocol === 'http:' || x.protocol === 'https:';
   return x.protocol === 'https:' && /^[a-z0-9]+\.public\.blob\.vercel-storage\.com$/.test(x.host);
 }
@@ -146,4 +146,32 @@ export function igualSeguro(a, b) {
   if (!a || !b || a.length !== b.length) return false;
   let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
+}
+
+// ---------- migración del álbum existente a la cuenta de Katherine ----------
+/**
+ * Convierte el álbum actual (GET /api/trabajos: { "AAAA-MM-DD": [{id,url,creado,fecha,...}] }) en subidas de su cuenta.
+ * La fecha que cuenta para la racha es el día local (su zona) en que se subió; si falta `creado`, el día de la página.
+ * Solo imágenes del Blob del Diario; sin repetidas; todas públicas (oculta = 0).
+ */
+export function importarAlbum(album = {}, { tz = TZ_DEFAULT, hostsExtra = [], hasta = Infinity } = {}) {
+  const out = [], vistas = new Set();
+  for (const [dia, lista] of Object.entries(album || {})) {
+    if (!okFecha(dia) || !Array.isArray(lista)) continue;
+    for (const it of lista) {
+      const url = String(it?.url || '');
+      if (!urlImagenValida(url, hostsExtra) || vistas.has(url)) continue;
+      const t = Date.parse(it.creado);
+      if (Number.isFinite(t) && t > hasta) continue;
+      vistas.add(url);
+      out.push({ dia: okFecha(it.fecha) ? it.fecha : dia, url, fecha: Number.isFinite(t) ? fechaLocal(t, tz) : dia, creado: Number.isFinite(t) ? new Date(t).toISOString() : `${dia}T12:00:00.000Z`, oculta: 0 });
+    }
+  }
+  return out.sort((a, b) => a.creado.localeCompare(b.creado));
+}
+/** El mural de la Instalación ({ items: [...] }) en el mismo formato que el álbum, para importarlo igual. */
+export function muralComoAlbum(m = {}) {
+  const out = {};
+  for (const it of Array.isArray(m?.items) ? m.items : []) if (okFecha(it?.fecha)) (out[it.fecha] ??= []).push(it);
+  return out;
 }

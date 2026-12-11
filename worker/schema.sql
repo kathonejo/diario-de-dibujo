@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   invitacion TEXT,
   normas TEXT NOT NULL,
   creado TEXT NOT NULL,
-  suspendido INTEGER NOT NULL DEFAULT 0
+  suspendido INTEGER NOT NULL DEFAULT 0,
+  rol TEXT NOT NULL DEFAULT 'persona'   -- 'duena' = Katherine (dueña/admin del Diario)
 );
 CREATE TABLE IF NOT EXISTS sesiones (
   hash TEXT PRIMARY KEY,
@@ -42,6 +43,7 @@ CREATE TABLE IF NOT EXISTS subidas (
   oculta INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS subidas_usuario ON subidas(usuario, fecha);
+CREATE UNIQUE INDEX IF NOT EXISTS subidas_url ON subidas(url);
 CREATE TABLE IF NOT EXISTS logros (
   usuario TEXT NOT NULL REFERENCES usuarios(id),
   logro TEXT NOT NULL,

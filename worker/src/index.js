@@ -2,7 +2,7 @@
 import {
   NORMAS_VERSION, LOGROS, fechaLocal, zonaValida, calcularRacha, nuevoCodigo, normalizarCodigo, formatoCodigo,
   validarInvitacion, validarAlta, limpiarNombre, calcularLogros, logrosNuevos, limpiarPinceles, armarRanking,
-  urlImagenValida, tokenNuevo, hashToken, igualSeguro, AVATARES,
+  urlImagenValida, tokenNuevo, hashToken, igualSeguro, AVATARES, importarAlbum, muralComoAlbum, TZ_DEFAULT,
 } from './logica.js';
 
 const MAX_SUBIDAS_DIA = 10;
@@ -49,7 +49,7 @@ async function actualizarLogros(env, u, subs) {
   if (nuevos.length) await env.DB.batch(nuevos.map(l => env.DB.prepare('INSERT OR IGNORE INTO logros (usuario, logro, ganado) VALUES (?, ?, ?)').bind(u.id, l, t)));
   return { nuevos, ganados: [...guardados, ...nuevos.map(logro => ({ logro, ganado: t }))], eventos: evs };
 }
-const publico = u => ({ id: u.id, nombre: u.nombre, avatar: u.avatar });
+const publico = u => ({ id: u.id, nombre: u.nombre, avatar: u.avatar, ...(u.rol === 'duena' ? { duena: true } : {}) });
 const subPublica = s => ({ id: s.id, fecha: s.fecha, dia: s.dia, url: s.url, creado: s.creado, ...(s.oculta ? { oculta: true } : {}) });
 
 async function perfil(env, u, { propio }) {
@@ -115,7 +115,7 @@ async function manejar(req, env) {
 
   // ---- públicos ----
   if (p === '/ranking' && m === 'GET') {
-    const us = (await DB.prepare('SELECT id, nombre, avatar, tz, suspendido FROM usuarios').all()).results;
+    const us = (await DB.prepare('SELECT id, nombre, avatar, tz, suspendido, rol FROM usuarios').all()).results;
     const ss = (await DB.prepare('SELECT usuario, fecha, url, creado, oculta FROM subidas').all()).results;
     return json({ ranking: armarRanking(us, ss).slice(0, 100) }, 200, { 'cache-control': 'public, max-age=30' });
   }
@@ -179,11 +179,42 @@ async function manejar(req, env) {
     if (p === '/admin/resumen' && m === 'GET') {
       const [inv, us, ss, evs] = await Promise.all([
         DB.prepare('SELECT * FROM invitaciones ORDER BY creado DESC').all(),
-        DB.prepare('SELECT u.id, u.nombre, u.avatar, u.creado, u.suspendido, u.invitacion, (SELECT COUNT(*) FROM subidas s WHERE s.usuario = u.id) AS subidas FROM usuarios u ORDER BY u.creado DESC').all(),
+        DB.prepare('SELECT u.id, u.nombre, u.avatar, u.creado, u.suspendido, u.invitacion, u.rol, (SELECT COUNT(*) FROM subidas s WHERE s.usuario = u.id) AS subidas FROM usuarios u ORDER BY u.creado DESC').all(),
         DB.prepare('SELECT s.id, s.fecha, s.dia, s.url, s.creado, s.oculta, u.nombre AS autor FROM subidas s JOIN usuarios u ON u.id = s.usuario ORDER BY s.creado DESC LIMIT 200').all(),
         eventos(env),
       ]);
       return json({ invitaciones: inv.results.map(i => ({ ...i, ...validarInvitacion(i) })), usuarios: us.results, subidas: ss.results, eventos: evs });
+    }
+    // Cuenta de Katherine (dueña): se crea una sola vez y devuelve un link de entrada de un solo uso para su navegador.
+    if (p === '/admin/duena' && m === 'POST') {
+      let u = await DB.prepare("SELECT * FROM usuarios WHERE rol = 'duena'").first();
+      if (!u) {
+        u = { id: idNuevo(), nombre: limpiarNombre(env.NOMBRE_DUENA || 'Kathonejo'), avatar: '#FFFFFF', tz: TZ_DEFAULT, creado: ahora() };
+        await DB.prepare("INSERT INTO usuarios (id, nombre, avatar, tz, invitacion, normas, creado, rol) VALUES (?, ?, ?, ?, NULL, ?, ?, 'duena')").bind(u.id, u.nombre, u.avatar, u.tz, NORMAS_VERSION, u.creado).run();
+      }
+      const t = tokenNuevo(), vence = new Date(Date.now() + 864e5).toISOString();
+      await DB.prepare('INSERT INTO links_entrada (hash, usuario, vence) VALUES (?, ?, ?)').bind(await hashToken(t), u.id, vence).run();
+      return json({ usuario: publico({ ...u, rol: 'duena' }), t, vence });
+    }
+    // Migración: todo el álbum que ya existe pasa a la cuenta de Katherine, público. Se puede repetir sin duplicar.
+    if (p === '/admin/importar' && m === 'POST') {
+      const u = await DB.prepare("SELECT * FROM usuarios WHERE rol = 'duena'").first();
+      if (!u) throw new Err(409, 'Primero creá tu cuenta');
+      const b = await cuerpo(req);
+      const hasta = b.hasta ? Date.parse(b.hasta) : Date.now();
+      const leer = async url => { const r = await fetch(url, { headers: { accept: 'application/json' } }); if (!r.ok) throw new Err(502, 'No se pudo leer el álbum'); return r.json(); };
+      const [album, mural] = await Promise.all([leer(env.ALBUM_URL || `${env.SITIO}/api/trabajos`), leer(env.MURAL_URL || `${env.SITIO}/api/instalacion?all=1`)]);
+      const hostsDev = String(env.HOSTS_DEV || '').split(',').map(s => s.trim()).filter(Boolean);
+      const op = { tz: u.tz, hostsExtra: hostsDev, hasta: Number.isFinite(hasta) ? hasta : Date.now() };
+      const items = [...importarAlbum(album, op), ...importarAlbum(muralComoAlbum(mural), op)];
+      let nuevos = 0;
+      for (let i = 0; i < items.length; i += 50) {
+        const res = await DB.batch(items.slice(i, i + 50).map(s => DB.prepare('INSERT OR IGNORE INTO subidas (id, usuario, fecha, dia, url, pinceles, creado, oculta) VALUES (?, ?, ?, ?, ?, ?, ?, 0)').bind(idNuevo(), u.id, s.fecha, s.dia, s.url, '[]', s.creado)));
+        nuevos += res.reduce((n, x) => n + (x.meta?.changes || 0), 0);
+      }
+      const subs = await subidasDe(env, u.id);
+      await actualizarLogros(env, u, subs);
+      return json({ encontrados: items.length, importados: nuevos, ya_estaban: items.length - nuevos, racha: calcularRacha(subs.map(x => x.fecha), fechaLocal(Date.now(), u.tz)) });
     }
     if (p === '/admin/invitaciones' && m === 'POST') {
       const b = await cuerpo(req);
@@ -208,6 +239,7 @@ async function manejar(req, env) {
     r = p.match(/^\/admin\/usuarios\/([\w-]+)\/suspender$/);
     if (r && m === 'POST') {
       const b = await cuerpo(req), sus = b.suspendido === false ? 0 : 1;
+      if (sus && await DB.prepare("SELECT 1 FROM usuarios WHERE id = ? AND rol = 'duena'").bind(r[1]).first()) throw new Err(400, 'Datos no válidos');
       const q = [DB.prepare('UPDATE usuarios SET suspendido = ? WHERE id = ?').bind(sus, r[1])];
       if (sus) q.push(DB.prepare('DELETE FROM sesiones WHERE usuario = ?').bind(r[1]), DB.prepare('DELETE FROM links_entrada WHERE usuario = ?').bind(r[1]));
       await DB.batch(q);
