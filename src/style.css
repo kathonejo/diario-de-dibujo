@@ -702,3 +702,7 @@ body.en-estudio #timer:not(.movido):not(.timer-dock){bottom:calc(var(--es-tools,
 .timer.arrastrando{box-shadow:0 12px 28px rgba(8,28,90,.45)}
 .timer.fin{animation:timerFin 1s 4}
 @keyframes timerFin{50%{background:#cfe0ff}}
+
+/* Botón «Movimiento» (prendido = blanco, como los demás botones activos) */
+.inst-acts .inst-mov[aria-pressed="true"]{background:#fff;color:var(--blue);border-color:#fff}
+.mov-capa{z-index:1;background:transparent!important;box-shadow:none!important;border:0!important;filter:none!important}

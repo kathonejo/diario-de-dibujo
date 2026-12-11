@@ -4,6 +4,7 @@ import { MATERIALES, material, presion, pintar, repintar, pintarPapel, crearHist
 import { dialogoSubir } from './trabajos.js';
 import { dockTimer, undockTimer } from './timer.js';
 import { openFocus, focusAbierto } from './focus.js';
+import { crearMovimiento } from './movimiento.js';
 import { MAX_BYTES } from '../api/_trabajo.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,6 +57,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
         <button type="button" class="es-b" data-papel="blanco" aria-pressed="true">${t('es.papel.blanco')}</button>
         <button type="button" class="es-b" data-papel="entonado" aria-pressed="false">${t('es.papel.entonado')}</button>
       </div>
+      <button type="button" class="es-b es-mov" data-a="movimiento" aria-pressed="false" title="${t('mov')}"><span aria-hidden="true">✦</span> ${t('mov')}</button>
     </div>
     <div class="es-acc">
       <button type="button" class="es-b" data-a="deshacer">${t('i.deshacer')}</button>
@@ -196,6 +198,11 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   };
   marcar();
 
+  // ── Movimiento: los destellos de los holográficos siguen vivos en una capa encima del lienzo
+  const mov = crearMovimiento(cv, () => hist.trazos);
+  const marcarMov = () => el.querySelector('[data-a=movimiento]').setAttribute('aria-pressed', mov.on);
+  marcarMov();
+
   // ── Dibujo
   let actual = null, base = null, raf = 0;
   const foto = () => c2.getImageData(0, 0, cv.width, cv.height);
@@ -243,7 +250,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
     if (!forzar && hist.trazos.length && sucio && !confirm(t('es.salir.confirm'))) return;
     if (mqDock.removeEventListener) mqDock.removeEventListener('change', syncDock);
     else mqDock.removeListener?.(syncDock);
-    undockTimer();
+    undockTimer(); mov.destruir();
     document.removeEventListener('keydown', tecla); ro.disconnect(); roTools.disconnect(); document.body.style.removeProperty('--es-tools'); el.remove(); document.body.classList.remove('en-estudio'); abierto = null;
   };
   const tecla = e => {
@@ -257,6 +264,7 @@ export function abrirEstudio({ fecha, tema = '', formato = '', imgs = [], paleta
   async function accion(a) {
     if (a === 'cerrar') return cerrar();
     if (a === 'ref') return mostrarRef(!st.verRef);
+    if (a === 'movimiento') { mov.alternar(); return marcarMov(); }
     if (a === 'deshacer') { const r = hist.deshacer(); if (!r) return; r.foto ? c2.putImageData(r.foto, 0, 0) : repintar(c2, hist.trazos, st.tono); return; }
     if (a === 'rehacer') { const f0 = foto(); const tr = hist.rehacer(f0); if (!tr) return; tr.tool === 'limpiar' ? pintarPapel(c2, st.tono) : pintar(c2, tr, st.tono); return; }
     if (a === 'limpiar') { if (!hist.trazos.length || !confirm(t('es.limpiar.confirm'))) return; hist.agregar({ tool: 'limpiar' }, foto()); pintarPapel(c2, st.tono); return; }

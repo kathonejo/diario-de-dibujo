@@ -5,6 +5,7 @@ import { loadDrawingStrokes, muralGrid, prefersReducedMotion } from './timelapse
 import { createMuralTimelapse } from './muralTimelapse.js';
 import { t, tError, tColor, fechaLarga, localizarDia, temaIndice, selectorHTML, getLang } from './i18n.js';
 import { pie } from './pie.js';
+import { crearMovimiento } from './movimiento.js';
 const getLangSafe = () => getLang();
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const parse = f => { const [y,m,d] = f.split('-').map(Number); return new Date(y, m-1, d); };
@@ -264,6 +265,7 @@ async function pantallaDibujo(app, ctx) {
         ${RISO_TINTAS.map(r => `<button type="button" class="inst-sw inst-ri" data-hex="${r.hex}" title="${t('riso.' + r.id)}" aria-label="${t('riso.' + r.id)}" style="--c:${r.hex}"></button>`).join('')}
       </div>
       <div class="inst-acts">
+        <button type="button" class="btn sec inst-mov" id="inst-mov" aria-pressed="false" title="${t('mov')}"><span aria-hidden="true">✦</span> ${t('mov')}</button>
         <button type="button" class="btn sec" id="inst-fondo">${t('i.fondo')}</button>
         <button type="button" class="btn sec" id="inst-undo">${t('i.deshacer')}</button>
         <button type="button" class="btn sec" id="inst-clear">${t('i.borrar.todo')}</button>
@@ -274,6 +276,12 @@ async function pantallaDibujo(app, ctx) {
 
   const canvas = document.getElementById('inst-canvas');
   const c2 = canvas.getContext('2d', { willReadFrequently: true });
+  // Movimiento: los holográficos siguen brillando en una capa encima (no cambia lo que se entrega)
+  const mov = crearMovimiento(canvas, () => strokes);
+  const btnMov = document.getElementById('inst-mov');
+  const marcarMov = () => btnMov.setAttribute('aria-pressed', mov.on);
+  btnMov.onclick = () => { mov.alternar(); marcarMov(); };
+  marcarMov();
 
   const moodSrc = img(ctx.fecha, ctx.mood);
   const refSrc = ctx.ref ? img(ctx.fecha, ctx.ref.imagen) : null;
@@ -457,6 +465,7 @@ async function pantallaDibujo(app, ctx) {
     alive = false;
     clearInterval(tick);
     ro.disconnect();
+    mov.destruir();
     if (!strokes.length) {
       app.innerHTML = `<section class="inst-vacio"><h1>${t('i.nada')}</h1><button class="btn" id="back">${t('i.volver')}</button></section>`;
       document.getElementById('back').onclick = () => pantallaInicio(app);
