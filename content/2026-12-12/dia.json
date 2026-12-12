@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-12",
+  "etiqueta": "Sábado · Experimental",
+  "titulo": "Líneas blancas en la hoja",
+  "practica": "estampado ciego y esgrafiado",
+  "bajada": "Lo que guardás también se ve.",
+  "tema": "Experimental (sábado, diciembre: el color): líneas claras dentro del color con dos técnicas, estampado ciego (marcar las nervaduras en el papel antes de pintar) y esgrafiado (raspar una capa de color para descubrir la de abajo), en una hoja de higuera (Ficus carica)",
+  "frase": {
+    "texto": "El arte es una transacción espiritual.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 29)",
+    "firma": "Julia Cameron, El camino del artista, 1992"
+  },
+  "mision": "Dar color sin taparlo todo: guardar las nervaduras de la hoja, como un intercambio entre lo que ponés y lo que dejás.",
+  "paleta": [
+    {
+      "nombre": "Amarillo limón",
+      "hex": "#FCFD32"
+    },
+    {
+      "nombre": "Verde lima",
+      "hex": "#9FDD3A"
+    },
+    {
+      "nombre": "Verde hoja",
+      "hex": "#59BF69"
+    },
+    {
+      "nombre": "Verde agua",
+      "hex": "#5AC7C1"
+    },
+    {
+      "nombre": "Verde menta pálido",
+      "hex": "#C5EBC7"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 74 del PDF (pág. 72 impresa, filas Análogo); hex muestreados de las muestras",
+  "datos": [
+    {
+      "titulo": "Estampado ciego",
+      "texto": "Repasar las nervaduras apretando sobre un calco y después pintar: las líneas quedan blancas",
+      "libro": "Esbozar y dibujar",
+      "pagina": "48 del PDF (92-93 impresas, «Aplicaciones del estampado»)",
+      "fuente_corta": "Esbozar y dibujar, pág. 92",
+      "imagen": "esbozar-pag48.webp"
+    },
+    {
+      "titulo": "Esgrafiado",
+      "texto": "Raspar una capa de color con un cúter para que aparezca el color de abajo en los nervios",
+      "libro": "Esbozar y dibujar",
+      "pagina": "41 del PDF (78-79 impresas, «Esgrafiado con lápices de colores»)",
+      "fuente_corta": "Esbozar y dibujar, pág. 78",
+      "imagen": "esbozar-pag41.webp"
+    },
+    {
+      "titulo": "Nervaduras reservadas",
+      "texto": "Hojas dibujadas con las nervaduras claras guardadas dentro del tono",
+      "libro": "Taller de las Artes – Dibujo I: Iniciación — Chris Armand",
+      "pagina": "57 del PDF (108-109 impresas, «El dibujo de hojas y flores · Diversidad de plantas»)",
+      "fuente_corta": "Taller de las Artes Dibujo I, pág. 108",
+      "imagen": "taller-pag57.webp"
+    }
+  ],
+  "registro": "pictórico: lápices de colores por capas, líneas claras reservadas o raspadas",
+  "moodboard": "moodboard.webp",
+  "generador": "ChatGPT con las 3 páginas adjuntas",
+  "layout": "v2"
+}
