@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-14",
+  "etiqueta": "Lunes · Anatomía humana",
+  "titulo": "El muslo por dentro",
+  "practica": "cuádriceps y sartorio del muslo",
+  "bajada": "Lo que se cruza también se une.",
+  "tema": "Anatomía humana (lunes): el muslo — fémur inclinado hacia la rodilla, las tres cabezas visibles del cuádriceps (recto anterior, vasto externo y vasto interno en forma de gota) y el sartorio, la cinta que cruza en diagonal desde la cadera hasta el lado interno de la rodilla; construido en capas, del hueso a la piel",
+  "frase": {
+    "texto": "El corazón de la creatividad es una experiencia de unión mística; el corazón de la unión mística es una experiencia de creatividad.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 36)",
+    "firma": "Julia Cameron, El camino del artista, 1992"
+  },
+  "mision": "Ver cómo los músculos que se cruzan se unen en la rodilla, y dibujar esa unión antes que la piel.",
+  "paleta": [
+    {
+      "nombre": "Siena tostado",
+      "hex": "#8F4B0A"
+    },
+    {
+      "nombre": "Ocre cobrizo",
+      "hex": "#BF6D0A"
+    },
+    {
+      "nombre": "Naranja vivo",
+      "hex": "#FB8D10"
+    },
+    {
+      "nombre": "Gris perla",
+      "hex": "#DBD8D3"
+    },
+    {
+      "nombre": "Gris humo",
+      "hex": "#544F56"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 51 del PDF (pág. 49 impresa, «Amistosos»: filas Neutral); hex muestreados de las muestras",
+  "datos": [
+    {
+      "titulo": "El sartorio",
+      "texto": "La cinta más larga del cuerpo cruza el muslo en diagonal y separa los músculos de delante de los de adentro",
+      "libro": "Anatomía artística del hombre — Arnould Moreaux",
+      "pagina": "266 del PDF (270 impresa, «El sartorio», fig. 369)",
+      "fuente_corta": "Anatomía artística del hombre, pág. 270",
+      "imagen": "moreaux-pag266.webp"
+    },
+    {
+      "titulo": "El cuádriceps",
+      "texto": "Cuatro cabezas que se juntan en un solo tendón sobre la rótula; el vasto interno hace la gota sobre la rodilla",
+      "libro": "Anatomía artística del hombre — Arnould Moreaux",
+      "pagina": "269 del PDF (273 impresa, «El cuádriceps crural», fig. 373)",
+      "fuente_corta": "Anatomía artística del hombre, pág. 273",
+      "imagen": "moreaux-pag269.webp"
+    },
+    {
+      "titulo": "El muslo en un apunte",
+      "texto": "Apuntes rápidos a sanguina donde el muslo se dobla y la masa del cuádriceps se lee en pocas líneas",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "88 del PDF (158 impresa, «El apunte», apuntes de Francesc Serra)",
+      "fuente_corta": "El gran libro del dibujo, pág. 158",
+      "imagen": "granlibro-pag88.webp"
+    }
+  ],
+  "registro": "limpio: línea de grafito y sanguina, construcción por capas del hueso a la piel",
+  "moodboard": "moodboard.webp",
+  "generador": "ChatGPT con las 3 páginas adjuntas",
+  "layout": "v2"
+}
