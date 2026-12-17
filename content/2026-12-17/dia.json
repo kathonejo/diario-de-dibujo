@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-17",
+  "etiqueta": "Jueves · Técnica y creatividad",
+  "titulo": "Luz cálida, sombra fría",
+  "practica": "luz cálida y sombra fría",
+  "bajada": "Un fruto dorado conversa con su sombra azul",
+  "tema": "Tema técnico + creatividad (jueves, diciembre: el color): la temperatura del color — luz cálida con amarillos y ocres, sombra fría con azules y violetas superpuestos en lápices de colores, sin negro; aplicado al membrillo, Cydonia oblonga, en cuatro pasos, y una variación creativa con las temperaturas invertidas",
+  "frase": {
+    "texto": "Tu objetivo es establecer con el Gran Creador un vínculo de artista a artista.",
+    "autor": "Julia Cameron · El camino del artista, 1992 (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 37)",
+    "firma": "Julia Cameron, El camino del artista, 1992"
+  },
+  "mision": "Mirar la luz como la mira la naturaleza: cálida donde toca, fría donde se aleja, y dibujar ese diálogo.",
+  "paleta": [
+    {
+      "nombre": "Amarillo membrillo",
+      "hex": "#FDCC21"
+    },
+    {
+      "nombre": "Crema de luz",
+      "hex": "#FDEF9D"
+    },
+    {
+      "nombre": "Ocre dorado",
+      "hex": "#B39256"
+    },
+    {
+      "nombre": "Violeta azulado",
+      "hex": "#595ABD"
+    },
+    {
+      "nombre": "Azul ultramar",
+      "hex": "#2F3BAB"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 57 del PDF (pág. 55 impresa, «Acogedores»: filas Complementario); hex muestreados de las muestras",
+  "datos": [
+    {
+      "titulo": "Sombras de color",
+      "texto": "Las sombras de los cuerpos de color se construyen con azul y gris encima, nunca con negro",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "70 del PDF (71 impresa, «Pintando una naturaleza muerta con todos los colores», Estado 2)",
+      "fuente_corta": "Así se pinta con lápices de colores, pág. 71",
+      "imagen": "lapices-p70.webp"
+    },
+    {
+      "titulo": "El orden de las capas",
+      "texto": "Los mismos colores dan otro volumen según cuál va encima en el cilindro y el cubo",
+      "libro": "El gran libro del dibujo — José M. Parramón",
+      "pagina": "37 del PDF (90 impresa, «dibujando/pintando con lápices de colores», figs. 283 a 287)",
+      "fuente_corta": "El gran libro del dibujo, pág. 90",
+      "imagen": "granlibro-p37.webp"
+    },
+    {
+      "titulo": "Verdes cálidos y fríos",
+      "texto": "Una sola hoja pasa de verde amarillo en la luz a verde azulado en la sombra",
+      "libro": "Esbozar y dibujar",
+      "pagina": "92 del PDF (184 impresa, «Atención a los detalles»)",
+      "fuente_corta": "Esbozar y dibujar, pág. 184",
+      "imagen": "esbozar-p92.webp"
+    }
+  ],
+  "registro": "pictórico: lápices de colores por capas, rayado que sigue la forma, temperatura del color",
+  "moodboard": "moodboard.webp",
+  "generador": "Grok Imagine en grok.com con las 3 páginas adjuntas; ChatGPT bloqueado por el límite de adjuntos del plan gratuito hasta el 18/12 6:04",
+  "layout": "v2"
+}
