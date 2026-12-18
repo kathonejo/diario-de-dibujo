@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-18",
+  "etiqueta": "Viernes · Integración",
+  "titulo": "La piel en capas",
+  "practica": "retrato a lápices de colores por capas",
+  "bajada": "Muchos colores suaves se juntan para formar un rostro",
+  "tema": "Integración y frase (viernes, diciembre: el color): un retrato de principio a fin por capas en lápices de colores — esquema tridimensional de la cabeza, entonación base en amarillo y rosa, sombra fría con verde agua y siena sin negro, y acentos en azul cobalto para ojos y cabello",
+  "frase": {
+    "texto": "La capacidad de simbolización es un aspecto central de la vida. Da cauce a una síntesis de sentidos diversos determinados históricamente.",
+    "autor": "Daniel Belinche · Arte, poética y educación (Banco de Citas — Magical Operators, Citas 29-44 Cameron + Belinche, cita 41)",
+    "firma": "Daniel Belinche, Arte, poética y educación"
+  },
+  "mision": "Unir estructura, temperatura y capas de color en un solo rostro: cada capa aporta un sentido y juntas arman la síntesis.",
+  "paleta": [
+    {
+      "nombre": "Amarillo suave",
+      "hex": "#FDEDC7"
+    },
+    {
+      "nombre": "Rosa piel",
+      "hex": "#F7AB9E"
+    },
+    {
+      "nombre": "Siena dorado",
+      "hex": "#D08008"
+    },
+    {
+      "nombre": "Verde agua sombra",
+      "hex": "#97D1D2"
+    },
+    {
+      "nombre": "Azul cobalto",
+      "hex": "#233FBD"
+    }
+  ],
+  "paleta_fuente": "La armonía en el color – Nuevas tendencias, pág. 54 del PDF (pág. 52 impresa, «Suaves»: filas Análogo y Complementario dividido); hex muestreados de las muestras",
+  "datos": [
+    {
+      "titulo": "Cabeza en volumen",
+      "texto": "Un óvalo con ejes curvos y plano de sombra ubica el rostro en cualquier ángulo antes del color",
+      "libro": "Modos de dibujar 4: Retratos — Hans Daucher",
+      "pagina": "32 del PDF (44 impresa, esquema de construcción de la cabeza)",
+      "fuente_corta": "Modos de dibujar 4 Retratos, pág. 44",
+      "imagen": "daucher-p32.webp"
+    },
+    {
+      "titulo": "Piel con siete colores",
+      "texto": "Amarillo de base, rosa en mejillas y verde claro en las sombras construyen la piel sin negro",
+      "libro": "Así se pinta con lápices de colores — Parramón Ediciones",
+      "pagina": "78 del PDF (79 impresa, «Pintando un rostro femenino», Estado 1, fig. 126)",
+      "fuente_corta": "Así se pinta con lápices de colores, pág. 79",
+      "imagen": "lapices-p78.webp"
+    },
+    {
+      "titulo": "Del encaje a la mancha",
+      "texto": "Cuatro pasos para integrar un retrato: límites, encaje lineal, manchas suaves y armonización final",
+      "libro": "Taller de las Artes – Dibujo I: Iniciación — Chris Armand",
+      "pagina": "49 del PDF (92 y 93 impresas, «El dibujo como mancha», pasos 1 a 4)",
+      "fuente_corta": "Taller de las Artes Dibujo I, pág. 92",
+      "imagen": "taller-p49.webp"
+    }
+  ],
+  "registro": "pictórico: lápices de colores por capas, estructura de cabeza y temperatura en la piel",
+  "moodboard": "moodboard.webp",
+  "generador": "Grok Imagine en grok.com con las 3 páginas adjuntas; ChatGPT bloqueado por el límite de adjuntos del plan gratuito tras 2 de 3 archivos hasta el 19/12 6:11",
+  "layout": "v2"
+}
